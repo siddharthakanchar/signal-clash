@@ -28,9 +28,15 @@ Every call is made by the server while the app runs, in `src/server/read.ts`, th
 | Step | What Gemini gets | What it returns |
 | --- | --- | --- |
 | Read a signal, three times | A video clip, sampled at 8 frames a second | Arms, side, position, elbow, palm, hand shape and motion, plus any words spoken |
+| Say how sure it is (`gemini-decision-2`) | The same clip | The chance of every value of every detail |
+| Read a signal chart | A PDF or a photo of a crew's own chart | Every signal on it: name, meaning, quoted wording and movement |
 | Match the meaning | The crew's own words, in any language | One of the app's commands, or "none of these" |
-| Second look | Two clips that look alike | Whether a worker could mistake one for the other, and why |
+| Second look | Two clips that look alike, between the crews or inside the agreed set | Whether a worker could mistake one for the other, and why |
 | Check a worker | The worker's camera clip | The same movement details, which code compares with the agreed signal |
+
+Doubt is kept, not averaged away. If one of the three readings disagrees, or a second value has at least a 15% chance, the code also tests the pair with that value. A clash that only one misread detail could hide goes to the second look.
+
+Answers for the sample clips and charts were recorded once and ship in `recorded/answers.json`, with their date, so opening the samples uses no Gemini calls. "Read it live" asks Gemini again. A visitor's own clip or chart is always read live.
 
 Finding clashes, ranking danger and choosing the shared set are ordinary code in `src/core`, covered by tests.
 
@@ -54,9 +60,19 @@ Without a key the app opens with the sample crews' scripted movements, and says 
 | --- | --- |
 | `npm test` | Tests the comparison, danger ranking and solver |
 | `npm run clips` | Redraws the sample clips (needs ffmpeg) |
+| `npm run record` | Has Gemini read the sample clips and charts once, and keeps the answers |
 | `npm run evaluate` | Has Gemini read all 24 clips and scores the result against the planted clashes |
 
 ### Results with Gemini, 1 January 2027
+
+`npm run record` has Gemini read all 43 sample clips and both sample charts, and scores them.
+
+- **Two published rules.** The movements in `src/core/standards.ts` were written by hand from the official wording of the US crane signals and the UK regulation that carries over the European ones. From the drawn clips, Gemini found both critical clashes: the US "stop" against the European "right" and "left". The third, moderate clash came from the second look.
+- **The charts alone.** Given only the wording, as a PDF and a picture, Gemini listed all 19 signals, matched 18 of them to the right command, and gave the same two critical clashes.
+- **Invented crews.** All 5 planted clashes found, 1 false alarm.
+- **Weak spot.** Beckoning and pushing movements are read least well: three of the 19 rule clips were more than 0.3 away from the script on a scale of 0 to 1.
+
+These runs used Google's OpenAI-compatible address, which has no probabilities, and drawings made by us. They show that the method works, not how often it would be right on a real site. Earlier runs:
 
 Drawn sample clips, `gemini-helium`, pass mark set beforehand: all 5 planted clashes found and at most 1 false alarm.
 
@@ -82,7 +98,7 @@ This is a small test on old, low-resolution film: one cyclist and a few flaggers
 
 With a key on the free Gemini plan, Google may use the clips to improve its products, so tell the people you film.
 
-Settings: `GEMINI_ROUTE=bearer` (sends the key as a Bearer token, needs ffmpeg), `GEMINI_MODEL` (default `gemini-helium`), `PORT`, `CALLS_PER_10_MIN` (Gemini calls per visitor, default 150), `CALLS_PER_DAY` (Gemini calls for everyone together, default 180; about $0.03 a call on a paid key).
+Settings: `GEMINI_ROUTE=bearer` (sends the key as a Bearer token, needs ffmpeg), `GEMINI_MODEL` (default `gemini-helium`), `PORT`, `CALLS_PER_10_MIN` (Gemini calls per visitor, default 80), `CALLS_PER_DAY` (Gemini calls for everyone together, default 180; about $0.03 a call on a paid key).
 
 ## Film credits
 
