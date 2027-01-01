@@ -10,12 +10,12 @@ const clip = (id: string): Clip => ({ data: readFileSync(`public/clips/${id}.mp4
 const signals = [...NORTH.signals, ...DELTA.signals].slice(0, Number(process.argv[2] ?? 99));
 const seen: Record<string, Movement> = {}, failed: string[] = [];
 const queue = [...signals];
-await Promise.all(Array.from({ length: 4 }, async () => {
+await Promise.all(Array.from({ length: 8 }, async () => {
   for (let s = queue.shift(); s; s = queue.shift()) {
     try {
       const r = await readSignal(clip(s.id));
       if (r.usable) seen[s.id] = r.movement; else failed.push(`${s.id}: ${r.problem}`);
-    } catch (e) { failed.push(`${s.id}: ${(e as Error).message.slice(0, 200)}`); }
+    } catch (e) { failed.push(`${s.id}: ${(e as Error).message.slice(0, 320)}`); }
   }
 }));
 const fields = ["arms", "side", "position", "elbow", "palm", "hand", "motion"] as const;

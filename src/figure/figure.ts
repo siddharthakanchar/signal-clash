@@ -16,26 +16,29 @@ const TAU = Math.PI * 2;
 function rest(m: Movement): P {
   const bent = m.elbow === "bent";
   switch (m.position) {
-    case "overhead": return bent ? { x: 30, y: -58 } : { x: 10, y: -88 };
+    case "overhead": return bent ? { x: 30, y: -58 } : m.motion === "circle" ? { x: 8, y: -70 } : { x: 10, y: -88 };
     case "side": return bent ? { x: 58, y: -6 } : { x: 89, y: 0 };
-    case "front": return bent ? { x: 16, y: -2 } : { x: 30, y: 16 };
+    case "front": return bent ? { x: m.motion === "sweep-in" ? 2 : 6, y: 26 } : { x: -12, y: 24 };
     case "chest": return m.arms === "both" ? { x: -14, y: 34 } : { x: 6, y: 30 };
     case "waist": return m.arms === "both" ? { x: -16, y: 66 } : { x: 4, y: 66 };
-    case "down": return bent ? { x: 30, y: 62 } : { x: 30, y: 84 };
+    case "down": return bent ? { x: 30, y: 62 } : m.motion === "none" ? { x: 30, y: 84 } : { x: 32, y: 60 };
     case "head": return { x: -6, y: -38 };
   }
 }
+
+/** A slow stroke one way and a quick return, so the direction of a sweep can be seen. */
+const beckon = (t: number) => (t < 0.7 ? (1 - Math.cos((t / 0.7) * Math.PI)) / 2 : 1 - (t - 0.7) / 0.3);
 
 /** Movement over time; t runs 0..1 over one repetition. */
 function offset(m: Movement, t: number): P {
   const s = Math.sin(t * TAU), c = Math.cos(t * TAU), ease = (1 - c) / 2;
   const big = m.elbow === "straight" ? 1 : 0.8;
   switch (m.motion) {
-    case "side-to-side": return m.position === "side" ? { x: -46 * ease, y: 12 * ease } : { x: 24 * s * big, y: 0 };
+    case "side-to-side": return m.position === "side" ? { x: -50 * ease, y: 0 } : { x: 24 * s * big, y: 0 };
     case "up-down": return { x: 0, y: 26 * s * big };
-    case "circle": return { x: 15 * c, y: 13 * s };
-    case "sweep-in": return { x: 26 - 40 * ease, y: 6 - 12 * ease };
-    case "sweep-out": return { x: 62 * ease, y: -10 * ease };
+    case "circle": return { x: 17 * c, y: 15 * s };
+    case "sweep-in": return { x: 12 - 16 * beckon(t), y: 8 - 24 * beckon(t) };
+    case "sweep-out": return { x: 66 * beckon(t), y: -14 * beckon(t) };
     case "tap": return { x: 14 * (1 - Math.abs(s)), y: 0 };
     default: return { x: 0, y: 0 };
   }
@@ -77,6 +80,14 @@ function glove(c: Ctx, m: Movement, look: Look, angle: number, t: number) {
     c.fillStyle = bottom; c.beginPath(); c.roundRect(-4, flip > 0 ? 0 : -5, 27, 5, 2); c.fill();
   } else {
     if (m.position === "side") c.rotate(angle + Math.PI / 2);
+    if (m.palm === "inward") {
+      // A palm facing the body's midline is seen from its edge: closed fingers, thumb toward the viewer.
+      c.beginPath(); c.roundRect(-6, -27, 12, 34, 6); c.fill();
+      c.strokeStyle = "#a83f16"; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(0, 2); c.lineTo(1, -10); c.stroke();
+      c.restore();
+      return;
+    }
     c.beginPath(); c.roundRect(-8, -10, 16, 17, 5); c.fill();
     c.lineWidth = 3.6;
     for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-6 + i * 4, -8); c.lineTo(-7.5 + i * 5, -21); c.stroke(); }
@@ -97,16 +108,18 @@ function arm(c: Ctx, m: Movement | null, look: Look, screenSide: 1 | -1, t: numb
   const straight = m?.elbow === "straight";
   const reach = Math.hypot(target.x, target.y) || 1, full = UPPER + FORE - 1;
   const { elbow, hand } = straight
-    ? (() => { const f = toViewer ? 1 : full / reach; const e = { x: target.x * f, y: target.y * f }; return { hand: e, elbow: { x: e.x / 2, y: e.y / 2 } }; })()
-    : elbowFor(target, high || m?.position === "front" ? 1
+    ? (() => { const f = toViewer || m?.motion === "circle" || m?.motion === "up-down" ? Math.min(1, full / reach) : full / reach; const e = { x: target.x * f, y: target.y * f }; return { hand: e, elbow: { x: e.x / 2, y: e.y / 2 } }; })()
+    : elbowFor(target, high ? 1
       // Sweeping out from the chest, the elbow drops as the hand leaves the body.
       : m?.motion === "sweep-out" ? Math.min(1, Math.max(-1, (target.x - 6) / 20 - 1)) : -1);
   c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = look.sleeve; c.lineWidth = 15;
   c.beginPath(); c.moveTo(0, 0); c.lineTo(elbow.x, elbow.y); c.lineTo(hand.x, hand.y); c.stroke();
   const angle = Math.atan2(hand.y - elbow.y, hand.x - elbow.x);
   c.translate(hand.x + Math.cos(angle) * 6, hand.y + Math.sin(angle) * 6);
-  if (toViewer) {
-    const near = swingsForward ? 1 + (0.5 * (89 - target.x)) / 46 : 1.35;
+  const pulling = m?.motion === "sweep-in";
+  if (toViewer || pulling) {
+    // Nearer the viewer, the hand looks bigger.
+    const near = swingsForward ? 1 + (0.6 * (89 - target.x)) / 50 : pulling ? 1.6 - 0.6 * beckon(t) : 1.6;
     c.scale(near, near);
   }
   if (m) glove(c, m, look, angle, t);

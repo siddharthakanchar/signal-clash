@@ -1,3 +1,4 @@
+import { combine } from "../src/core/vote.ts";
 import { describe, expect, it } from "vitest";
 import { agree, checksFor } from "../src/core/agree.ts";
 import { CLASH, compareCrews, distance, severity, signalDistance, worstWay } from "../src/core/compare.ts";
@@ -68,4 +69,13 @@ describe("agreed set", () => {
     expect(checksFor(NORTH, set).length).toBeGreaterThanOrEqual(set.changesA);
     expect(checksFor(DELTA, set).length).toBeGreaterThanOrEqual(set.changesB);
   });
+});
+
+it("three readings of one clip: each detail goes to the majority", () => {
+  const right = NORTH.signals[0]!.movement;
+  const read = (usable: boolean, change: Partial<typeof right>, description: string) => ({ usable, movement: { ...right, ...change }, description });
+  const r = combine([read(true, { motion: "up-down" }, "a"), read(true, { palm: "up", hand: "fist" }, "b"), read(true, {}, "c")]);
+  expect(r.movement).toEqual(right);
+  expect(r.description).toBe("c");
+  expect(combine([read(false, {}, "x"), read(true, {}, "y"), read(false, {}, "z")]).usable).toBe(false);
 });
