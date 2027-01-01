@@ -20,7 +20,7 @@ GEMINI_API_KEY=... npm start     # http://localhost:8787
 
 Without a key the app opens with the sample crews' scripted movements, and says so. Reading clips and camera checks stay off.
 
-`render.yaml` and the Dockerfile put it online as one free web service on Render. Set `GEMINI_API_KEY` there, never in the repository.
+`render.yaml` and the Dockerfile put it online as one free web service on Render. Set `GEMINI_API_KEY` there, never in the repository. Free services sleep after 15 quiet minutes, so until 18 January 2027 the app visits its own status page every 5 minutes to stay awake for judging (`src/server/awake.ts`).
 
 | Command | What it does |
 | --- | --- |

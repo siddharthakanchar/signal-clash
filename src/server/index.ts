@@ -1,6 +1,7 @@
 import express from "express";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
+import { keepAwake } from "./awake.ts";
 import { createLimits } from "./limits.ts";
 import { hasKey, lookTwice, MODEL, readMeaning, readSignal, type Clip } from "./read.ts";
 
@@ -52,7 +53,8 @@ const route = (path: string, calls: number, run: (body: Record<string, unknown>)
     }
   });
 
-app.get("/api/status", (_q, res) => void res.json({ gemini: hasKey(), model: MODEL }));
+const upSince = new Date().toISOString();
+app.get("/api/status", (_q, res) => void res.json({ gemini: hasKey(), model: MODEL, upSince }));
 route("/api/read", 3, async (b) => readSignal(clip(b.clip)));
 route("/api/meaning", 1, async (b) => {
   if (typeof b.words !== "string" || !b.words.trim()) throw new BadRequest("Say or type what the signal means.");
@@ -63,3 +65,4 @@ route("/api/look", 1, async (b) => lookTwice(clip(b.a), clip(b.b)));
 if (existsSync("dist")) app.use(express.static("dist"));
 const port = Number(process.env.PORT ?? 8787);
 app.listen(port, () => console.log(`Signal Clash on http://localhost:${port} (Gemini ${hasKey() ? "on" : "off"})`));
+keepAwake();
