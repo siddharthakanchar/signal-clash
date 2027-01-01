@@ -1,5 +1,5 @@
 /** The sample clips may use at most this part of the day, so there is always some left for a visitor's own clips. */
-const SAMPLE_SHARE = 0.4;
+const SAMPLE_SHARE = 0.5;
 
 /** Keeps one visitor, or a busy day, from using up the Gemini key. Counts live in memory, so a restart resets them. */
 export function createLimits(perVisitor: number, perDay: number, now: () => number = Date.now) {

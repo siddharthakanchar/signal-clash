@@ -8,7 +8,7 @@ import { compareCrews, distance } from "../src/core/compare.ts";
 import { DELTA, NORTH } from "../src/core/samples.ts";
 import { EU, OSHA } from "../src/core/standards.ts";
 import type { Crew } from "../src/core/types.ts";
-import { hasKey, lookTwice, MODEL, readSignal, type Clip } from "../src/server/read.ts";
+import { hasKey, lookTwice, MODEL, readChart, readSignal, type Clip } from "../src/server/read.ts";
 
 if (!hasKey()) { console.error("Set GEMINI_API_KEY first."); process.exit(1); }
 const FILE = "recorded/answers.json";
@@ -36,3 +36,15 @@ for (const pair of [[OSHA, EU], [NORTH, DELTA]] as const) {
   });
   console.log("Clashes as read:", compareCrews(...read).clashes.map((p) => `${p.a.command}/${p.b.command}`).join(", "));
 }
+
+/** The two sample charts, scored against the same wording read by hand in src/core/standards.ts. */
+const charts = await Promise.all(([["us-crane-signals.pdf", "application/pdf", OSHA], ["european-signals.png", "image/png", EU]] as const).map(async ([file, mimeType, crew]) => {
+  const data = readFileSync(`public/charts/${file}`).toString("base64");
+  const r = await once(`/api/chart:${createHash("sha256").update(data).digest("hex").slice(0, 32)}`, () => readChart({ data, mimeType }));
+  for (const s of crew.signals) {
+    const got = r.signals.find((x: { words: string }) => x.words.toLowerCase() === s.words.toLowerCase());
+    console.log(file, s.words, got ? `${got.command === s.command ? "meaning right" : `read as ${got.command}`}, off ${distance(s.movement, got.movement).toFixed(2)}` : "MISSING");
+  }
+  return { ...crew, signals: r.signals.filter((x: { command: string }) => x.command !== "none-of-these").map((x: object, i: number) => ({ ...x, id: `${crew.id}-chart-${i}` })) } as Crew;
+}));
+console.log("Clashes from the charts alone:", compareCrews(charts[0]!, charts[1]!).clashes.map((p) => `${p.a.words}/${p.b.words}`).join(", "));

@@ -1,1 +1,1291 @@
-{ "at": "", "model": "", "answers": {} }
+{
+ "at": "2027-01-01",
+ "model": "gemini-helium",
+ "answers": {
+  "/api/read:2aebdd50a54c4536f4ad6d81fe0727ab": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker raises their right arm with a bent elbow beside and in front of their head, repeatedly moving the hand with one raised index finger in a circle.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "head",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "index",
+    "motion": "circle"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:9ff12bf695a34c1ba9e8450b1399e544": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out to the side at shoulder height with an open hand and palm facing down, repeatedly moving it horizontally inward toward the body and back outward.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:4effd6771921aa74dc16e41d8e7ac4ea": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out to the side at shoulder height with the index finger pointing outward, keeping the arm still.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "index",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:46559ed896cf932388274391a86e6123": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out to the side at shoulder height with the hand closed and thumb pointing straight up, keeping still while the left arm hangs down.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "thumb-up",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:bdf4a75883e3d2b9ca8303de5165a10f": {
+   "usable": true,
+   "problem": "",
+   "description": "Both straight arms are held out horizontally to the sides at shoulder height with open flat hands facing down, and repeatedly draw inward toward the body and extend back out.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "sweep-in"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "palm": [
+     "unclear"
+    ],
+    "motion": [
+     "side-to-side",
+     "other"
+    ]
+   },
+   "votes": {
+    "agreed": 1,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:1bd92b0c3d06b4f0198d057762644f61": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker extends their right arm down with the index finger pointing toward the ground and swings the arm back and forth side to side.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "down",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "index",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "motion": [
+     "circle"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:9e55574ab258052d49d15670d4e2648e": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out to the side at shoulder height with a closed hand and the thumb pointing down, keeping the arm still.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "thumb-down",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:0042b3794f19ff2a532def26d094ccd6": {
+   "usable": true,
+   "problem": "",
+   "description": "Both arms are bent at the elbows and held still with the hands clasped together in front of the waist.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "waist",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:289c94884729055a0c33fe4004631527": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out with an open hand and palm facing forward, repeatedly swinging it horizontally between the front of their chest and their right side at shoulder height.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "forward",
+    "hand": "open",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:44f658c6274b1a51d557d08a1572f6e7": {
+   "usable": true,
+   "problem": "",
+   "description": "Both arms are bent at the elbows with the forearms held horizontally across the chest and both closed hands touching together in the center, remaining still throughout.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "chest",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "fist",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:1a366fa61831dd9e4ebc0304439be5a0": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds both arms stretched straight out to the sides at shoulder height with open hands, thumbs pointing down and palms facing back, and stays completely still.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "back",
+    "hand": "open",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:ef25bc1097179bbee4c7b9fcfa0ebb61": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight up overhead with an open hand and the palm facing back, keeping it still.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "overhead",
+    "elbow": "straight",
+    "palm": "back",
+    "hand": "open",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "palm": [
+     "forward"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:ed0ab4870a2211793b01d98277eb7876": {
+   "usable": true,
+   "problem": "",
+   "description": "Both arms are bent at the elbows with the hands held horizontally in front of the chest, repeatedly moving up and slightly inward toward the upper chest and then back down and slightly outward toward the waist.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "chest",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "up-down"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "palm": [
+     "down"
+    ],
+    "hand": [
+     "open"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:06b05ed159d2e26f4be0c1a292128022": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds his right arm straight overhead with an open hand and palm facing forward, repeatedly moving it side to side while his left arm hangs still at his side.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "overhead",
+    "elbow": "straight",
+    "palm": "forward",
+    "hand": "open",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "motion": [
+     "circle"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:ce0fe69489e7c54e5b7a5bb08f0dc749": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds the right arm straight out to the side at shoulder height with a flat open hand, palm facing down, and repeatedly extends the arm slightly further outward from the body and back.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "sweep-out"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:84465b80f543c6504f51199bfc81cc25": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker repeatedly extends both bent arms outward from the sides of the torso to the sides with flat horizontal hands, holds briefly, and pulls them back in.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "side",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "open",
+    "motion": "sweep-out"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "hand": [
+     "unclear"
+    ],
+    "motion": [
+     "open-close"
+    ]
+   },
+   "votes": {
+    "agreed": 1,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:3072fb607a2e939eefdfa83f4cb207c9": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds his left arm straight out to his side at shoulder height with the hand flat and palm facing down, repeatedly extending the arm further outward away from his body and returning it while his right arm hangs still.",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "sweep-out"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:b8c55eee762da4fb59b5bae822f450b2": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker stands facing forward and holds both straight arms vertically overhead with open hands facing forward and no movement.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "overhead",
+    "elbow": "straight",
+    "palm": "forward",
+    "hand": "open",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:1b7e8427a62bf80c13b61f98489c7725": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight down near waist level with the flat hand facing inward and repeatedly moves it in a circle, while the left arm hangs still.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "waist",
+    "elbow": "straight",
+    "palm": "inward",
+    "hand": "open",
+    "motion": "circle"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "elbow": [
+     "bent"
+    ],
+    "motion": [
+     "sweep-in"
+    ]
+   },
+   "votes": {
+    "agreed": 1,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/look:bdf4a75883e3d2b9ca8303de5165a10f:84465b80f543c6504f51199bfc81cc25": {
+   "confusable": false,
+   "reason": "The first signal keeps both arms straight and horizontal at shoulder level the entire time, shifting them forward and back in a T-shape, while the second sharply bends the elbows to alternate between tucking the hands into the torso and dropping the elbows into a wide W-shape.",
+   "chance": null
+  },
+  "/api/look:289c94884729055a0c33fe4004631527:ce0fe69489e7c54e5b7a5bb08f0dc749": {
+   "confusable": false,
+   "reason": "In the first clip the hand is raised upright facing forward and sweeps widely between the chest and out to the side, whereas in the second clip the arm stays extended straight out to the side with a flat horizontal palm and only shifts slightly in and out along its length.",
+   "chance": null
+  },
+  "/api/look:bdf4a75883e3d2b9ca8303de5165a10f:1a366fa61831dd9e4ebc0304439be5a0": {
+   "confusable": false,
+   "reason": "The first clip repeatedly pulls both arms in and out horizontally to about half their span, whereas the second clip holds both arms completely still straight out to the sides.",
+   "chance": null
+  },
+  "/api/look:289c94884729055a0c33fe4004631527:3072fb607a2e939eefdfa83f4cb207c9": {
+   "confusable": false,
+   "reason": "The first signal repeatedly sweeps an upright open hand from in front of the chest out to the side, whereas the second keeps the arm straight out horizontally to the side with a flat hand making only a small outward shift.",
+   "chance": null
+  },
+  "/api/look:289c94884729055a0c33fe4004631527:06b05ed159d2e26f4be0c1a292128022": {
+   "confusable": false,
+   "reason": "The first signal moves the arm horizontally between in front of the chest and out to the side at shoulder height, while the second holds and waves the arm high overhead.",
+   "chance": null
+  },
+  "/api/look:0042b3794f19ff2a532def26d094ccd6:44f658c6274b1a51d557d08a1572f6e7": {
+   "confusable": true,
+   "reason": "Both clips show the same static, symmetric pose with both arms bent inward and hands held together in front of the body; the modest difference in height (lower torso/waist versus mid-chest) and forearm angle could easily be mistaken at 30 metres in poor light.",
+   "chance": null
+  },
+  "/api/read:012592154376939a930391570d4abce3": {
+   "usable": true,
+   "problem": "",
+   "description": "With elbows bent out to the sides, the worker holds both open hands with palms facing forward in front of the chest and repeatedly pushes them outward toward the viewer and draws them back toward the body.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "front",
+    "elbow": "bent",
+    "palm": "forward",
+    "hand": "open",
+    "motion": "other"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "palm": [
+     "back"
+    ],
+    "motion": [
+     "sweep-out",
+     "sweep-in"
+    ]
+   },
+   "votes": {
+    "agreed": 1,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:db1c0b8d421ec49ed418e234cb16d072": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm overhead with the index finger pointing up and moves the hand repeatedly side to side.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "overhead",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "index",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "motion": [
+     "circle"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:c236331b3e38a2ff090c90a703f4ad3b": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds both open hands in front of the chest with palms facing forward and repeatedly moves both hands and bent elbows up and down.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "chest",
+    "elbow": "bent",
+    "palm": "forward",
+    "hand": "open",
+    "motion": "up-down"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "palm": [
+     "back"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:1899e9e803e29258ef692f847e00ec50": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker keeps their right arm still at their side while repeatedly swinging their bent left arm back and forth between the side and the chest, holding the open hand vertically with the palm facing inward.",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "side",
+    "elbow": "bent",
+    "palm": "inward",
+    "hand": "open",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "motion": [
+     "sweep-in"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:63305f8c59a7874ce831647d5c755ff7": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker's left arm hangs still while the bent right arm repeatedly swings horizontally between the chest and the right side at shoulder height with an upright open hand.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "bent",
+    "palm": "inward",
+    "hand": "open",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "palm": [
+     "unclear"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:c5fc9532e0ade431bc6693a228664b2a": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out in front with an open hand palm down and moves it repeatedly up and down.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "front",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "up-down"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:c4f0c73247377c2f1852aeb18754dec3": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker bends their right arm with an index finger pointing upward and moves the hand in a circle near the chest.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "chest",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "index",
+    "motion": "circle"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:f5c01bf91b196525a7d5815783059de6": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight up overhead with an open hand and thumb on the outer side, keeping it still.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "overhead",
+    "elbow": "straight",
+    "palm": "back",
+    "hand": "open",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "palm": [
+     "forward"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:8dc92b4ba10c068653128c8690eb1c48": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm raised above their head with the elbow bent while the left arm hangs down at their side.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "overhead",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:890663e86bd0a16fac787d0df581de5e": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker stands still with both elbows bent out to the sides and holds both gloved hands vertically side by side in front of the waist with no movement.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "waist",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:9ed51ce244e7f647d69e83cfa584d37f": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out to the side at shoulder height with a closed hand and the thumb pointing straight up, keeping it still.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "thumb-up",
+    "motion": "none"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:105ba4a3fccd2e632ab5f0140a8b1561": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker extends their right arm straight out diagonally at waist level with a flat open hand facing down and moves it repeatedly up and down while the left arm hangs still.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "waist",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "up-down"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:25e997bdb76bea5eded20400c4afb57c": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their left arm straight out to the side at shoulder height with the hand open and palm facing down, repeatedly moving the arm back and forth horizontally between extended and slightly retracted positions.",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:ccf02ff2c048da09053c4154dc0c9aa9": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds their right arm straight out to the side at shoulder height with the open hand flat and palm facing down, repeatedly moving it horizontally inward toward the body and back outward.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:27e9f68e03dc8540e4ebf9dd6883d5ff": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker extends their right arm straight out in front with a flat open hand, palm facing down, and repeatedly moves it up and down between lower chest and shoulder height.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "front",
+    "elbow": "straight",
+    "palm": "down",
+    "hand": "open",
+    "motion": "up-down"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:4be7b1a085022831052c470a5fdde947": {
+   "usable": true,
+   "problem": "",
+   "description": "With both elbows bent and closed hands held in front of the chest, the worker repeatedly moves the hands horizontally inward until they touch and then back apart.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "chest",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "fist",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "motion": [
+     "tap",
+     "open-close"
+    ]
+   },
+   "votes": {
+    "agreed": 1,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:e72bd7030cbc6e24b816989613c23789": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker holds both open hands in front of the chest with elbows bent and palms facing forward, repeatedly pushing both hands forward away from the body and pulling them back.",
+   "movement": {
+    "arms": "both",
+    "side": "both",
+    "position": "front",
+    "elbow": "bent",
+    "palm": "forward",
+    "hand": "open",
+    "motion": "sweep-out"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {
+    "position": [
+     "chest"
+    ],
+    "palm": [
+     "back"
+    ],
+    "motion": [
+     "sweep-in"
+    ]
+   },
+   "votes": {
+    "agreed": 2,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/read:584117613b66566fd4d2153c1570aaf7": {
+   "usable": true,
+   "problem": "",
+   "description": "The worker raises their right arm straight overhead with the index finger pointing up and moves it repeatedly side to side.",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "overhead",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "index",
+    "motion": "side-to-side"
+   },
+   "spokenWords": "",
+   "spokenLanguage": "",
+   "doubt": {},
+   "votes": {
+    "agreed": 3,
+    "of": 3
+   },
+   "odds": null
+  },
+  "/api/look:bdf4a75883e3d2b9ca8303de5165a10f:25e997bdb76bea5eded20400c4afb57c": {
+   "confusable": false,
+   "reason": "The first signal holds both arms straight out to the sides sweeping back and forth, while the second extends only one arm out and keeps the other hanging down.",
+   "chance": null
+  },
+  "/api/look:bdf4a75883e3d2b9ca8303de5165a10f:ccf02ff2c048da09053c4154dc0c9aa9": {
+   "confusable": false,
+   "reason": "The first signal raises and sweeps both arms horizontally out to the sides, while the second raises and sweeps only one arm with the other hanging down at the side, creating an unmistakably different silhouette even from a distance.",
+   "chance": null
+  },
+  "/api/look:1bd92b0c3d06b4f0198d057762644f61:584117613b66566fd4d2153c1570aaf7": {
+   "confusable": false,
+   "reason": "In the first clip the arm is lowered pointing straight down, while in the second clip the arm is raised straight up above the head.",
+   "chance": null
+  },
+  "/api/look:f5c01bf91b196525a7d5815783059de6:b8c55eee762da4fb59b5bae822f450b2": {
+   "confusable": false,
+   "reason": "The first signal holds only one arm straight up with the other down at the side, whereas the second holds both arms straight up.",
+   "chance": null
+  },
+  "/api/look:f5c01bf91b196525a7d5815783059de6:8dc92b4ba10c068653128c8690eb1c48": {
+   "confusable": false,
+   "reason": "The first signal holds the arm straight up beside the head reaching very high, while the second holds the upper arm out to the side with a sharp bend at the elbow and the hand much lower; even at 30 metres in poor light, those two silhouettes are clearly different.",
+   "chance": null
+  },
+  "/api/look:c4f0c73247377c2f1852aeb18754dec3:584117613b66566fd4d2153c1570aaf7": {
+   "confusable": false,
+   "reason": "The first signal circles the hand in front of the chest with a bent arm kept below the head, while the second holds the arm straight up high above the head throughout, giving a completely different silhouette and height.",
+   "chance": null
+  },
+  "/api/look:c5fc9532e0ade431bc6693a228664b2a:105ba4a3fccd2e632ab5f0140a8b1561": {
+   "confusable": false,
+   "reason": "In the first clip the arm is held in front of the torso and moves between chest and shoulder height, whereas in the second clip the arm is extended clearly out to the side away from the body and moves lower, between hip and chest height.",
+   "chance": null
+  },
+  "/api/look:c236331b3e38a2ff090c90a703f4ad3b:e72bd7030cbc6e24b816989613c23789": {
+   "confusable": false,
+   "reason": "The first signal swings both elbows well above shoulder level in a vertical up-and-down motion, whereas the second pushes both hands forward and back while keeping the elbows at or below shoulder level.",
+   "chance": null
+  },
+  "/api/chart:87c38e6b0bf0038022b4aa3e651e37bd": {
+   "title": "Hand signals on this site",
+   "signals": [
+    {
+     "words": "START",
+     "english": "Start",
+     "command": "none-of-these",
+     "quote": "both arms are extended horizontally with the palms facing forwards",
+     "description": "Both arms are extended horizontally to the sides with the palms facing forwards.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "forward",
+      "hand": "open",
+      "motion": "none"
+     }
+    },
+    {
+     "words": "STOP",
+     "english": "Stop",
+     "command": "stop",
+     "quote": "the right arm points upwards with the palm facing forwards.",
+     "description": "The right arm points upwards with the palm facing forwards.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "overhead",
+      "elbow": "straight",
+      "palm": "forward",
+      "hand": "open",
+      "motion": "none"
+     }
+    },
+    {
+     "words": "END",
+     "english": "End",
+     "command": "finished",
+     "quote": "both hands are clasped at chest height.",
+     "description": "Both hands are clasped together at chest height.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "chest",
+      "elbow": "bent",
+      "palm": "unclear",
+      "hand": "other",
+      "motion": "none"
+     }
+    },
+    {
+     "words": "RAISE",
+     "english": "Raise",
+     "command": "raise",
+     "quote": "the right arm points upwards with the palm facing forward and slowly makes a circle.",
+     "description": "The right arm points upwards with the palm facing forward and slowly makes a circle.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "overhead",
+      "elbow": "straight",
+      "palm": "forward",
+      "hand": "open",
+      "motion": "circle"
+     }
+    },
+    {
+     "words": "LOWER",
+     "english": "Lower",
+     "command": "lower",
+     "quote": "the right arm points downwards with the palm facing inwards and slowly makes a circle.",
+     "description": "The right arm points downwards with the palm facing inwards and slowly makes a circle.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "down",
+      "elbow": "straight",
+      "palm": "inward",
+      "hand": "open",
+      "motion": "circle"
+     }
+    },
+    {
+     "words": "MOVE FORWARDS",
+     "english": "Move forwards",
+     "command": "come-closer",
+     "quote": "both arms are bent with the palms facing upwards, and the forearms make slow movements towards the body.",
+     "description": "Both arms are bent with palms facing upwards as the forearms move slowly towards the body.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "front",
+      "elbow": "bent",
+      "palm": "up",
+      "hand": "open",
+      "motion": "sweep-in"
+     }
+    },
+    {
+     "words": "MOVE BACKWARDS",
+     "english": "Move backwards",
+     "command": "move-away",
+     "quote": "both arms are bent with the palms facing downwards, and the forearms make slow movements away from the body.",
+     "description": "Both arms are bent with palms facing downwards as the forearms move slowly away from the body.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "front",
+      "elbow": "bent",
+      "palm": "down",
+      "hand": "open",
+      "motion": "sweep-out"
+     }
+    },
+    {
+     "words": "RIGHT",
+     "english": "Right",
+     "command": "move-right",
+     "quote": "the right arm is extended more or less horizontally with palm facing downwards and slowly makes small movements to the right.",
+     "description": "The right arm is extended roughly horizontally with the palm facing downwards, slowly making small movements to the right.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "down",
+      "hand": "open",
+      "motion": "side-to-side"
+     }
+    },
+    {
+     "words": "LEFT",
+     "english": "Left",
+     "command": "move-left",
+     "quote": "the left arm is extended more or less horizontally with palm facing downwards and slowly makes small movements to the left.",
+     "description": "The left arm is extended roughly horizontally with the palm facing downwards, slowly making small movements to the left.",
+     "movement": {
+      "arms": "one",
+      "side": "left",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "down",
+      "hand": "open",
+      "motion": "side-to-side"
+     }
+    },
+    {
+     "words": "DANGER",
+     "english": "Danger",
+     "command": "emergency-stop",
+     "quote": "both arms points upwards with the palms facing forwards.",
+     "description": "Both arms point upwards with the palms facing forwards.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "overhead",
+      "elbow": "straight",
+      "palm": "forward",
+      "hand": "open",
+      "motion": "none"
+     }
+    }
+   ],
+   "unreadable": []
+  },
+  "/api/chart:e457ebb750962e04775f87f37c58e13b": {
+   "title": "Crane hand signals",
+   "signals": [
+    {
+     "words": "STOP",
+     "english": "Stop",
+     "command": "stop",
+     "quote": "With arm extended horizontally to the side, palm down, arm is swung back and fourth.",
+     "description": "One arm is extended horizontally to the side with the palm facing down and swung back and forth.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "down",
+      "hand": "open",
+      "motion": "side-to-side"
+     }
+    },
+    {
+     "words": "EMERGENCY STOP",
+     "english": "Emergency stop",
+     "command": "emergency-stop",
+     "quote": "With both arms extended horizontally to the side, palms down, arms are swung back and fourth.",
+     "description": "Both arms are extended horizontally to the side with the palms facing down and swung back and forth.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "down",
+      "hand": "open",
+      "motion": "side-to-side"
+     }
+    },
+    {
+     "words": "HOIST",
+     "english": "Hoist",
+     "command": "raise",
+     "quote": "With upper arm extended to the side, forearm and index finger pointing straight up, hand and finger make small circles.",
+     "description": "One upper arm is extended to the side with the forearm and index finger pointing straight up while the hand and finger make small circles.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "overhead",
+      "elbow": "bent",
+      "palm": "unclear",
+      "hand": "index",
+      "motion": "circle"
+     }
+    },
+    {
+     "words": "LOWER",
+     "english": "Lower",
+     "command": "lower",
+     "quote": "With arms and index finger pointing down, hand and finger make small circles.",
+     "description": "Both arms and the index finger point down while the hand and finger make small circles.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "down",
+      "elbow": "straight",
+      "palm": "unclear",
+      "hand": "index",
+      "motion": "circle"
+     }
+    },
+    {
+     "words": "SWING",
+     "english": "Swing",
+     "command": "rotate",
+     "quote": "With arm extended horizontally, index finger points in direction that boom is to swing.",
+     "description": "One arm is extended horizontally with the index finger pointing in the direction the boom is to swing.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "unclear",
+      "hand": "index",
+      "motion": "none"
+     }
+    },
+    {
+     "words": "RAISE BOOM",
+     "english": "Raise boom",
+     "command": "boom-up",
+     "quote": "With arm extended horizontally to the side, thumb points up with other finger closed.",
+     "description": "One arm is extended horizontally to the side with the thumb pointing up and the other fingers closed.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "unclear",
+      "hand": "thumb-up",
+      "motion": "none"
+     }
+    },
+    {
+     "words": "LOWER BOOM",
+     "english": "Lower boom",
+     "command": "boom-down",
+     "quote": "With arm extended horizontally to the side, thumb down with other fingers closed.",
+     "description": "One arm is extended horizontally to the side with the thumb pointing down and the other fingers closed.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "side",
+      "elbow": "straight",
+      "palm": "unclear",
+      "hand": "thumb-down",
+      "motion": "none"
+     }
+    },
+    {
+     "words": "TRAVEL",
+     "english": "Travel",
+     "command": "travel",
+     "quote": "With all fingers pointing up, arm is extended horizontally out and back to make a pushing motion in the direction of travel.",
+     "description": "With all fingers pointing up, one arm is extended horizontally out and back to make a pushing motion in the direction of travel.",
+     "movement": {
+      "arms": "one",
+      "side": "right",
+      "position": "front",
+      "elbow": "straight",
+      "palm": "unclear",
+      "hand": "open",
+      "motion": "sweep-out"
+     }
+    },
+    {
+     "words": "DOG EVERYTHING",
+     "english": "Dog everything",
+     "command": "secure-load",
+     "quote": "Hands hel together at waist level.",
+     "description": "Both hands are held together at waist level.",
+     "movement": {
+      "arms": "both",
+      "side": "both",
+      "position": "waist",
+      "elbow": "bent",
+      "palm": "unclear",
+      "hand": "unclear",
+      "motion": "none"
+     }
+    }
+   ],
+   "unreadable": []
+  }
+ },
+ "route": "OpenAI-compatible"
+}

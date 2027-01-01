@@ -30,15 +30,15 @@ function clip(v: unknown): Clip {
 class BadRequest extends Error {}
 
 // Counted in calls to Gemini: reading one clip takes three. Gemini reading all 24 sample clips takes 72.
-const limits = createLimits(Number(process.env.CALLS_PER_10_MIN ?? 45), Number(process.env.CALLS_PER_DAY ?? 180));
+const limits = createLimits(Number(process.env.CALLS_PER_10_MIN ?? 80), Number(process.env.CALLS_PER_DAY ?? 180));
 // Render sits behind Cloudflare, which puts the visitor's address here.
 const visitor = (req: express.Request) => req.get("cf-connecting-ip") ?? req.ip ?? "?";
 
 // The same clip always gives the same answer. Answers for the sample clips were recorded once and ship with the app.
 const hash = (data: string) => createHash("sha256").update(data).digest("hex").slice(0, 32);
 const recorded = recordings as { at: string; model: string; answers: Record<string, object> };
-const clipsAt = ["dist/clips", "public/clips"].find((d) => existsSync(d));
-const samples = new Set(clipsAt ? readdirSync(clipsAt).map((f) => hash(readFileSync(`${clipsAt}/${f}`).toString("base64"))) : []);
+const shipped = ["dist", "public"].find((d) => existsSync(`${d}/clips`));
+const samples = new Set(shipped ? ["clips", "charts"].flatMap((d) => readdirSync(`${shipped}/${d}`).map((f) => hash(readFileSync(`${shipped}/${d}/${f}`).toString("base64")))) : []);
 const cache = new Map<string, unknown>(), running = new Map<string, Promise<unknown>>();
 
 type Job = { files: Clip[]; text?: string; run: () => Promise<unknown> };
