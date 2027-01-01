@@ -11,7 +11,13 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 export const read = (clip: Clip) => post<Reading>("/api/read", { clip });
 export const meaning = (words: string) => post<{ command: Command | "none-of-these"; english: string }>("/api/meaning", { words });
 export const look = (a: Clip, b: Clip) => post<{ confusable: boolean; reason: string }>("/api/look", { a, b });
-export const status = () => fetch("/api/status").then((r) => r.json() as Promise<{ gemini: boolean; model: string }>).catch(() => ({ gemini: false, model: "" }));
+/** Asks a few times, because one missed answer would switch Gemini off for the whole visit. */
+export async function status(tries = 4): Promise<{ gemini: boolean }> {
+  try { const r = await fetch("/api/status"); if (r.ok) return await r.json(); } catch { /* try again */ }
+  if (tries <= 1) return { gemini: false };
+  await new Promise((ok) => setTimeout(ok, 2000));
+  return status(tries - 1);
+}
 
 export async function toClip(blob: Blob): Promise<Clip> {
   const url = await new Promise<string>((ok, bad) => { const f = new FileReader(); f.onload = () => ok(f.result as string); f.onerror = () => bad(f.error); f.readAsDataURL(blob); });

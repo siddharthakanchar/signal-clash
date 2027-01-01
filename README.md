@@ -8,7 +8,7 @@ Finds the hand signals that mean different things to two work crews, before thos
 4. **A solver** finds a shared set with no confusable pair and as little relearning as it can. Both crews must approve it.
 5. **Workers** are checked on the signals that changed: reading them, and giving them on camera. The job stays blocked until both crews pass.
 
-**Live app:** https://signal-clash.onrender.com (no sign-in). It opens on the clashes between two sample crews.
+**Live app:** https://signal-clash.onrender.com (no sign-in). A short overview leads into the tool, which opens on the clashes between two sample crews.
 
 The two sample crews are invented, and their clips are drawn by `scripts/make-clips.ts`, not filmed.
 
@@ -27,7 +27,7 @@ Finding clashes, ranking danger and choosing the shared set are ordinary code in
 
 ## Made for the hackathon
 
-Everything in this repository was started on 1 January 2027 for the Gemini New Year Virtual Hackathon. No earlier project or starter template was used. Claude Code was used as a coding assistant. Third-party parts are the npm packages in `package.json`, among them React, Express, Vite and Zod (MIT) and Google's `@google/genai` (Apache 2.0), and the Open Sans font (SIL OFL 1.1). `package-lock.json` lists the licence of every package.
+Everything in this repository was started on 1 January 2027 for the Gemini New Year Virtual Hackathon. No earlier project or starter template was used. Claude Code was used as a coding assistant. Third-party parts are the npm packages in `package.json`, among them React, Express, Vite and Zod (MIT) and Google's `@google/genai` (Apache 2.0), and the Libre Franklin and Source Serif 4 fonts (SIL OFL 1.1). `package-lock.json` lists the licence of every package.
 
 ## Run it
 
