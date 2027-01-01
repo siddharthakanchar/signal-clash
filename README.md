@@ -28,7 +28,7 @@ Every call is made by the server while the app runs, in `src/server/read.ts`, th
 | Step | What Gemini gets | What it returns |
 | --- | --- | --- |
 | Read a signal, three times | A video clip, sampled at 8 frames a second | Arms, side, position, elbow, palm, hand shape and motion, plus any words spoken |
-| Say how sure it is (`gemini-decision-2`) | The same clip | The chance of every value of every detail |
+| Say how sure it is (`gemini-decision-2`) | The same clip | The chance of every value of every detail except motion, which needs more frames than this model is given |
 | Read a signal chart | A PDF or a photo of a crew's own chart | Every signal on it: name, meaning, quoted wording and movement |
 | Match the meaning | The crew's own words, in any language | One of the app's commands, or "none of these" |
 | Second look | Two clips that look alike, between the crews or inside the agreed set | Whether a worker could mistake one for the other, and why |
