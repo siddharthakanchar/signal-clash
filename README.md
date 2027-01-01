@@ -27,7 +27,7 @@ Finding clashes, ranking danger and choosing the shared set are ordinary code in
 
 ## Made for the hackathon
 
-Everything in this repository was started on 1 January 2027 for the Gemini New Year Virtual Hackathon. No earlier project or starter template was used. Claude Code was used as a coding assistant. Third-party parts are the npm packages in `package.json` (among them React, Express, Vite, Zod and Google's `@google/genai`) and the Open Sans font (SIL Open Font License).
+Everything in this repository was started on 1 January 2027 for the Gemini New Year Virtual Hackathon. No earlier project or starter template was used. Claude Code was used as a coding assistant. Third-party parts are the npm packages in `package.json`, among them React, Express, Vite and Zod (MIT) and Google's `@google/genai` (Apache 2.0), and the Open Sans font (SIL OFL 1.1). `package-lock.json` lists the licence of every package.
 
 ## Run it
 
