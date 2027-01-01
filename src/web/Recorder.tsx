@@ -43,7 +43,7 @@ export function Recorder({ audio, onClip, onClose }: { audio: boolean; onClip: (
         {state === "ready" && <button className="primary" onClick={() => setState(3)}>Record</button>}
         {state !== "recording" && <button onClick={onClose}>Close camera</button>}
       </div>
-      {state === "ready" && <small>Stand back until both hands fit in the picture. The clip goes to Google Gemini, which may use it to improve its products.</small>}
+      {state === "ready" && <small>Stand back until both hands fit in the picture. The clip goes to Google Gemini to be read.</small>}
     </div>
   );
 }

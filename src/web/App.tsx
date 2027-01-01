@@ -224,7 +224,7 @@ function AddSignal({ crew, close, save }: { crew: Crew; close: () => void; save:
   return (
     <div className="add">
       <p>Show the signal and say what it means, in any language.</p>
-      <small>Clips go to Google Gemini to be read, and Google may use them to improve its products. This app does not store them. Film only people who agree.</small>
+      <small>Clips go to Google Gemini to be read. This app does not store them. Film only people who agree.</small>
       {camera ? <Recorder audio onClip={take} onClose={() => setCamera(false)} /> : <div className="row">
         <button onClick={() => setCamera(true)}>Use the camera</button>
         <label className="file">Upload a clip<input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={(e) => e.target.files?.[0] && take(e.target.files[0])} /></label>
