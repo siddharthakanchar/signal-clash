@@ -5,6 +5,7 @@ import { EU, OSHA } from "../core/standards.ts";
 import { LABEL } from "../core/types.ts";
 import { LOOK_DELTA, LOOK_NORTH } from "../figure/figure.ts";
 import { sideNote } from "./words.ts";
+import { ThemeSwitch } from "./Theme.tsx";
 import { Worker } from "./Worker.tsx";
 
 const IMCA = "https://www.imca-int.com/resources/safety/safety-flashes/1022-communications-lti-finger-injury-during-lifting-operations/";
@@ -18,8 +19,8 @@ export function Landing() {
   const learned = set.choices.find((c) => c.relearnA && c.relearnB) ?? set.choices[0]!;
   const open = <a className="button primary" href="#/clashes">See the US and European rules clash</a>;
   return (
-    <div className="landing">
-      <header><a className="brand" href="#/">Signal Clash</a><a className="button" href="#/clashes">Open the tool</a></header>
+    <div className="landing with-action">
+      <header><a className="brand" href="#/">Signal Clash</a><ThemeSwitch /><a className="button" href="#/clashes">Open the tool</a></header>
       <main>
         <section className="hero">
           <div className="pitch">

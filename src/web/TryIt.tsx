@@ -3,6 +3,7 @@ import { readBy } from "../core/compare.ts";
 import { EU, OSHA } from "../core/standards.ts";
 import { LABEL, type Command, type Crew, type Movement } from "../core/types.ts";
 import { Recorder } from "./Recorder.tsx";
+import { ThemeSwitch } from "./Theme.tsx";
 import * as api from "./api.ts";
 
 const READY = OSHA.signals.find((s) => s.command === "stop")!.clip!;
@@ -29,8 +30,8 @@ export function TryIt({ gemini }: { gemini: boolean | undefined }) {
   const title = !reads ? "Show us your stop." : wrong ? `To a ${wrong.name}, your stop means “${LABEL[wrong.as!].toLowerCase()}”.`
     : lost.length === 2 ? "Neither crew knows your stop." : lost.length ? `A ${lost[0]!.name} does not know your stop.` : "Both crews read it as a stop.";
   return (
-    <>
-      <header><a className="brand" href="#/">Signal Clash</a><a className="button to-tool" href="#/clashes">Open the tool</a></header>
+    <div className="with-action">
+      <header><a className="brand" href="#/">Signal Clash</a><ThemeSwitch /><a className="button to-tool" href="#/clashes">Open the tool</a></header>
       <main>
         <div className="headline"><h1 tabIndex={-1} aria-live="polite">{title}</h1><p>{reads ? "Compared with the published US and European crane signals." : "See what a US and a European crane crew would take it to mean."}</p></div>
         {reads && took && <>
@@ -51,6 +52,6 @@ export function TryIt({ gemini }: { gemini: boolean | undefined }) {
         {gemini === false && <p role="status">Gemini is not connected on this server, so new clips cannot be read.</p>}
         {!took && <small>The clip goes to Google Gemini and is not stored by this app. Film only people who agree.</small>}
       </main>
-    </>
+    </div>
   );
 }

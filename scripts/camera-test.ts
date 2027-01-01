@@ -2,19 +2,20 @@
 import puppeteer from "puppeteer-core";
 import { agree, checksFor } from "../src/core/agree.ts";
 import { DELTA, NORTH } from "../src/core/samples.ts";
+import { EU, OSHA } from "../src/core/standards.ts";
 import { LABEL } from "../src/core/types.ts";
 const b = await puppeteer.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
 const p = await b.newPage(), errors: string[] = [], sent: number[] = [], types = new Set<string>();
 p.on("pageerror", (e) => errors.push(String(e)));
 const set = agree(NORTH, DELTA)!;
-let answer: unknown, looks = 0, confusable = false;
+let answer: unknown, looks = 0, failNext = false, confusable = false;
 await p.setRequestInterception(true);
 p.on("request", (r) => {
   const json = (body: unknown) => void r.respond({ contentType: "application/json", body: JSON.stringify(body) });
   if (r.url().endsWith("/api/status")) return json({ gemini: true, model: "stub" });
   if (r.url().endsWith("/api/read")) { const c = JSON.parse(r.postData() ?? "{}").clip; if (c) { sent.push(c.data.length); types.add(c.mimeType); } return json(answer); }
-  // The first comparison fails, to test the retry.
-  if (r.url().endsWith("/api/look")) return ++looks === 1 ? void r.respond({ status: 502, contentType: "application/json", body: '{"error":"stubbed failure"}' }) : json({ confusable, reason: "stubbed look" });
+  // One comparison of the sample crews fails, to test the retry.
+  if (r.url().endsWith("/api/look")) return looks++, failNext ? (failNext = false, void r.respond({ status: 502, contentType: "application/json", body: '{"error":"stubbed failure"}' })) : json({ confusable, reason: "stubbed look" });
   if (r.url().endsWith("/api/meaning")) return json({ command: "rotate", english: "turn" });
   void r.continue();
 });
@@ -25,9 +26,12 @@ const reading = (movement: object, more = {}) => ({ usable: true, problem: "", d
 await p.goto(process.argv[2]!, { waitUntil: "networkidle0" });
 if (looks) throw new Error("the landing page called Gemini");
 await p.evaluate(() => (document.querySelector('a[href="#/clashes"]') as HTMLElement).click());
+await click("1Crews"); await p.waitForFunction(() => !document.querySelector(".job")!.textContent!.includes("comparing")); looks = 0; failNext = true; await click("Invented sample crews"); await click("2Clashes");
 await text("1 close pair not compared"); await click("Try again");
 await p.waitForFunction(() => !document.querySelector(".looks")); const before = looks; console.log("second look ran by itself:", before, "calls, one retried");
-await click("3Agree"); await click("North Quay approves"); await click("Delta Ramp approves"); await click("Check the workers");
+// Approval only opens once Gemini has also compared the close pairs inside the proposed set.
+const approve = async () => { await p.waitForFunction(() => { const c = document.querySelectorAll<HTMLInputElement>(".approve input"); return c.length === 2 && [...c].every((x) => !x.disabled); }); await click("North Quay approves"); await click("Delta Ramp approves"); await click("Check the workers"); await p.waitForSelector(".checks"); };
+await click("3Agree"); await approve();
 const first = checksFor(NORTH, set)[0]!;
 answer = reading(NORTH.signals.find((s) => s.command === first.command)!.movement); await record(); await text("old signal"); console.log("old habit refused");
 answer = reading(first.movement); await record(); await text("Correct."); console.log("right movement accepted for", LABEL[first.command]);
@@ -41,9 +45,7 @@ console.log("job:", await p.$eval(".job", (e) => e.textContent), "| clip sizes:"
 // A second visit, by upload: late answers and abandoned recordings must not count, and both crews can be cleared.
 await p.evaluate(() => { location.hash = "/"; }); await p.reload({ waitUntil: "networkidle0" });
 confusable = false;
-await p.evaluate(() => { location.hash = "/agree"; });
-await p.waitForFunction(() => { const c = document.querySelectorAll<HTMLInputElement>(".approve input"); return c.length === 2 && [...c].every((x) => !x.disabled); });
-const approve = async () => { await click("North Quay approves"); await click("Delta Ramp approves"); await click("Check the workers"); await p.waitForSelector(".checks"); };
+await p.evaluate(() => { location.hash = "/crews"; }); await text("Invented sample crews"); await click("Invented sample crews"); await click("3Agree");
 await approve();
 const before2 = sent.length;
 await record(); await new Promise((r) => setTimeout(r, 3200)); await click("2Clashes"); await new Promise((r) => setTimeout(r, 2500));
@@ -61,5 +63,11 @@ for (const crew of [NORTH, DELTA]) {
   if (crew === NORTH) await text("North Quay passed."), console.log("offers the next crew");
 }
 await text("Cleared to start."); console.log("job after every check:", await p.$eval(".job", (e) => e.textContent), "| errors:", errors);
-if (process.argv[3]) await p.screenshot({ path: process.argv[3] });
+// "Show us your stop": a US stop, a European one, and a movement neither crew knows.
+for (const [name, m] of [["US stop", OSHA.signals[0]!.movement], ["European stop", EU.signals[1]!.movement], ["unknown", { ...OSHA.signals[0]!.movement, arms: "both", side: "both", position: "head", motion: "tap" }]] as const) {
+  await p.evaluate(() => { location.hash = "/"; }); await p.waitForSelector(".landing"); await p.evaluate(() => { location.hash = "/try"; }); await p.waitForSelector(".file");
+  answer = reading(m, { votes: { agreed: 2, of: 3 } }); await click("Use a ready clip"); await text("What Gemini saw");
+  console.log(name, "→", await p.$eval("main h1", (e) => e.textContent), "|", await p.$$eval(".reads strong", (e) => e.map((x) => x.textContent)));
+  if (process.argv[3] && name === "US stop") await p.screenshot({ path: process.argv[3], fullPage: true });
+}
 await b.close();

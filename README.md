@@ -8,9 +8,9 @@ Finds the hand signals that mean different things to two work crews, before thos
 4. **A solver** finds a shared set with no confusable pair and as little relearning as it can. Both crews must approve it.
 5. **Workers** are checked on the signals that changed: reading them, and giving them on camera. The job stays blocked until both crews pass.
 
-**Live app:** https://signal-clash.onrender.com (no sign-in). A short overview leads into the tool, which opens on the clashes between two sample crews.
+**Live app:** https://signal-clash.onrender.com (no sign-in). A short overview leads into the tool, which opens on the clashes between the published US and European crane signals. "Show us your stop" reads one signal of your own and says what each of those crews would take it to mean.
 
-The two sample crews are invented, and their clips are drawn by `scripts/make-clips.ts`, not filmed.
+The second pair of crews, North Quay and Delta Ramp, is invented. All sample clips are drawn, by `scripts/make-clips.ts`, not filmed.
 
 ## Where Gemini is used
 

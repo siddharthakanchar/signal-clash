@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Signal Clash</title>
     <meta name="description" content="Find the hand signals that mean different things to two crews, before they work together." />
+    <script>
+      // Before the page is drawn, so a dark page never flashes white.
+      let theme; try { theme = localStorage.getItem("theme"); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='8' height='16' fill='%2310273f'/><rect x='8' width='8' height='16' fill='%23b8202f'/></svg>" />
   </head>
   <body><div id="root"></div><script type="module" src="/src/web/main.tsx"></script></body>

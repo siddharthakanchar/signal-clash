@@ -9,6 +9,7 @@ import * as api from "./api.ts";
 import { Landing } from "./Landing.tsx";
 import { Recorder } from "./Recorder.tsx";
 import { TryIt } from "./TryIt.tsx";
+import { ThemeSwitch } from "./Theme.tsx";
 import { useSecondLook, type SecondLook } from "./useSecondLook.ts";
 import { describe, sideNote } from "./words.ts";
 import { calm, Worker } from "./Worker.tsx";
@@ -115,6 +116,7 @@ export function App() {
           <a key={s} href={`#/${s.toLowerCase()}`} aria-current={s === step ? "step" : undefined} className={complete[s] ? "done" : undefined}><i aria-hidden="true">{i + 1}</i>{s}</a>
         ))}</nav>
         <output aria-label="Job status" className={shown ? "job clear" : "job"}>{job}</output>
+        <ThemeSwitch />
       </header>
       <main>
         {step === "Crews" && <Crews pair={pair} swap={swap} crews={[crewA, crewB]} change={change} gemini={gemini} source={source} setSource={setSource} reading={reading} setReading={setReading} progress={progress} setProgress={setProgress} next={() => goTo("Clashes")} />}
@@ -179,14 +181,15 @@ function Clashes({ at, setAt, offline, crewA, crewB, result, second, next }: { a
             <figure key={verb} className={colour(c)}>
               <figcaption><span>{c.name} {verb}</span><strong className={tone}>{LABEL[s.command]}</strong><span>{sideNote(s.command) ?? (s.words !== LABEL[s.command] && <q>{s.words}</q>)}</span></figcaption>
               <Worker movement={s.movement} look={lookOf(c)} label={`${c.name} signal for ${LABEL[s.command]}`} />
-              {s.quote && <blockquote>“{s.quote}”</blockquote>}
             </figure>))}
           <p className="same">{pair.distance === 0 ? "Same movement" : "Nearly the same movement"}</p>
         </section>
-        <ol className="list">{result.clashes.map((p) => { const w = worstWay(p); return (
+        <div className="side"><ol className="list">{result.clashes.map((p) => { const w = worstWay(p); return (
           <li key={pairId(p)}><button aria-pressed={p === pair} onClick={() => setAt(pairId(p))}>
             <span><b>{LABEL[w.meant.command]}</b><Arrow /><span className="sr">read as</span><b>{LABEL[w.taken.command]}</b></span><em className={p.severity}>{p.severity}</em>
           </button></li>); })}</ol>
+          {way.meant.quote && way.taken.quote && <dl className="rules">{([[from, way.meant], [to, way.taken]] as const).map(([c, s]) => <div key={c.id}><dt>{c === crewA ? "US" : "European"} rule, “{s.words.toLowerCase()}”</dt><dd>“{s.quote}”</dd></div>)}</dl>}
+        </div>
       </div>
       {every}
       {decision}
@@ -364,7 +367,7 @@ function Check({ crews, checks, all, passed, pass, gemini, cleared }: { cleared:
   if (cleared) return <section className="cleared"><h1 tabIndex={-1}>Cleared to start.</h1><p>Both crews approved one set and passed every check.</p><small>Recorded per crew, not per worker. It supports your site safety checks and does not replace them.</small><a className="button" href="#/agree">See the agreed set</a></section>;
   return (
     <>
-      <Headline title="Work stays blocked until both crews pass."><p>Each crew is checked only on the signals that changed for it.</p></Headline>
+      <Headline title="Work stays blocked until both crews pass."><p>Each crew is checked on the signals that are new to it or easy to confuse.</p></Headline>
       <div className="tabs" role="group" aria-label="Crew">{crews.map((c, i) => <button key={c.id} className={colour(c)} aria-pressed={i === who} onClick={() => { setWho(i); setKind("watch"); }}><b>{c.name}</b><span>Read {total(c, "watch")}</span><span>On camera {total(c, "show")}</span></button>)}</div>
       <div className="switch" role="group" aria-label="Check">{(["watch", "show"] as const).map((k) => <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{k === "watch" ? "Read" : "On camera"}</button>)}</div>
       <div className={`cols checks ${kind}`}>
