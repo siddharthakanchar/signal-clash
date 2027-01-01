@@ -44,6 +44,8 @@ Finding clashes, ranking danger and choosing the shared set are ordinary code in
 
 Everything in this repository was started on 1 January 2027 for the Gemini New Year Virtual Hackathon. No earlier project or starter template was used. Claude Code was used as a coding assistant. Third-party parts are the npm packages in `package.json`, among them React, Express, Vite and Zod (MIT) and Google's `@google/genai` (Apache 2.0), and the Libre Franklin and Source Serif 4 fonts (SIL OFL 1.1). `package-lock.json` lists the licence of every package.
 
+The MIT licence covers the code, not the quoted rules. The European signal wording comes from UK SI 1996/341 and contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The US wording comes from OSHA, 29 CFR 1926 Subpart CC, Appendix A, a US federal government work.
+
 ## Run it
 
 ```
