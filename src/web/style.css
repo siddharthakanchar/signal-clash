@@ -73,3 +73,4 @@ details { border-top:1px solid var(--line); padding-top:1rem; } summary { cursor
   figure { grid-template-columns:1fr; text-align:center; } figcaption { order:-1; } .confirm { grid-template-columns:1fr; }
   .matrix { font-size:.7rem; } .matrix thead td { width:5.9rem; } .matrix tbody td { border-width:1px; height:1.6rem; } .matrix tbody th { padding-right:.25rem; }
 }
+.looks { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .8rem; color:var(--soft); } .looks progress { flex:1 0 100%; width:100%; height:6px; appearance:none; border:0; background:#d5dbdc; } .looks progress::-webkit-progress-bar { background:#d5dbdc; } .looks progress::-webkit-progress-value { background:var(--north); } .looks progress::-moz-progress-bar { background:var(--north); } .looks button { padding:.3rem .8rem; }

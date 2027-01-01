@@ -39,6 +39,8 @@ Drawn sample clips, `gemini-helium`, pass mark set beforehand: all 5 planted cla
 
 Counts are before the second look unless stated. The drawings were changed after the first run showed which ones were unclear, so this is not a test on unseen clips. The runs used Google's OpenAI-compatible address (`GEMINI_ROUTE=bearer`), not the Interactions API that the app uses by default.
 
+The app runs the second look by itself for every pair that looks alike. Until it finishes, the crews cannot approve the set, and the job stays blocked if a comparison fails. One full run in the browser with Gemini reading all 24 clips found all 5 planted clashes and 1 false alarm.
+
 #### Real people
 
 `npx tsx scripts/evaluate-real.ts <folder>` cuts clips from three openly licensed films listed in `real/clips.json` (download the files from the pages named there) and scores them. The films show a cyclist's turn signals and road flaggers' signals. A cyclist's "turning left" and a flagger's "stop" are the same movement: one arm held straight out to the side.

@@ -100,6 +100,6 @@ export const readMeaning = (words: string) => ask(Meaning,
 <<<${words.slice(0, 200).replaceAll("<<<", "").replaceAll(">>>", "")}>>>`, []);
 
 export const lookTwice = (a: Clip, b: Clip) => ask(Look,
-  `Two clips show two hand signals that have different meanings. Ignore clothing, colours, background, the people, which arm is used, anything held in the hand, and small wobbles of an arm that holds its place. Imagine a worker 30 metres away, in poor light, who has only ever learned the first signal and now sees the second. Could they honestly take it for the first? Answer "confusable" strictly from the movements, and give one short reason.`, [a, b]);
+  `Two clips show two hand signals that have different meanings. Ignore clothing, colours, background, the people, anything said aloud, which arm is used, anything held in the hand, and small wobbles of an arm that holds its place. Imagine a worker 30 metres away, in poor light, who has only ever learned the first signal and now sees the second. Could they honestly take it for the first? Answer "confusable" strictly from the movements, and give one short reason.`, [a, b]);
 
 export type { Movement };
