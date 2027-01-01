@@ -24,6 +24,9 @@ for (const [name, width, height] of [["laptop", 1280, 800], ["phone", 390, 844]]
   };
   await p.goto(url, { waitUntil: "networkidle0" });
   await shot("landing-fold", false); await shot("landing");
+  await click("Dark"); await shot("landing-dark"); await p.reload({ waitUntil: "networkidle0" });
+  if (await p.evaluate(() => document.documentElement.dataset.theme) !== "dark") throw new Error("dark mode was forgotten");
+  if (process.argv[4] !== "dark") await click("Light");
   await p.evaluate(() => (document.querySelector('a[href="#/clashes"]') as HTMLElement).click());
   await p.waitForFunction(() => !document.querySelector(".looks progress"));
   await shot("clashes-fold", false); await click("comparisons"); await shot("clashes-open");

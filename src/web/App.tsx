@@ -7,6 +7,7 @@ import { LOOK_DELTA, LOOK_NORTH } from "../figure/figure.ts";
 import * as api from "./api.ts";
 import { Landing } from "./Landing.tsx";
 import { Recorder } from "./Recorder.tsx";
+import { ThemeSwitch } from "./Theme.tsx";
 import { useSecondLook, type SecondLook } from "./useSecondLook.ts";
 import { describe, sideNote } from "./words.ts";
 import { calm, Worker } from "./Worker.tsx";
@@ -85,6 +86,7 @@ export function App() {
           <a key={s} href={`#/${s.toLowerCase()}`} aria-current={s === step ? "step" : undefined} className={complete[s] ? "done" : undefined}><i aria-hidden="true">{i + 1}</i>{s}</a>
         ))}</nav>
         <output aria-label="Job status" className={shown ? "job clear" : "job"}>{job}</output>
+        <ThemeSwitch />
       </header>
       <main>
         {step === "Crews" && <Crews crews={[north, delta]} change={change} gemini={gemini} source={source} setSource={setSource} reading={reading} setReading={setReading} progress={progress} setProgress={setProgress} next={() => goTo("Clashes")} />}

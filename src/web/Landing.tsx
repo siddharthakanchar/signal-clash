@@ -5,6 +5,7 @@ import { DELTA, NORTH } from "../core/samples.ts";
 import { LABEL } from "../core/types.ts";
 import { LOOK_DELTA, LOOK_NORTH } from "../figure/figure.ts";
 import { sideNote } from "./words.ts";
+import { ThemeSwitch } from "./Theme.tsx";
 import { Worker } from "./Worker.tsx";
 
 const IMCA = "https://www.imca-int.com/resources/safety/safety-flashes/1022-communications-lti-finger-injury-during-lifting-operations/";
@@ -19,7 +20,7 @@ export function Landing() {
   const open = <a className="button primary" href="#/clashes">Review two sample crews</a>;
   return (
     <div className="landing">
-      <header><a className="brand" href="#/">Signal Clash</a><a className="button" href="#/clashes">Open the tool</a></header>
+      <header><a className="brand" href="#/">Signal Clash</a><ThemeSwitch /><a className="button" href="#/clashes">Open the tool</a></header>
       <main>
         <section className="hero">
           <div className="pitch">
