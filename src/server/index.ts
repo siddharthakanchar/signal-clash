@@ -38,7 +38,7 @@ const visitor = (req: express.Request) => req.get("cf-connecting-ip") ?? req.ip 
 const hash = (data: string) => createHash("sha256").update(data).digest("hex").slice(0, 32);
 const recorded = recordings as { at: string; model: string; answers: Record<string, object> };
 const shipped = ["dist", "public"].find((d) => existsSync(`${d}/clips`));
-const samples = new Set(shipped ? ["clips", "charts"].flatMap((d) => readdirSync(`${shipped}/${d}`).map((f) => hash(readFileSync(`${shipped}/${d}/${f}`).toString("base64")))) : []);
+const samples = new Set(shipped ? ["clips", "charts"].filter((d) => existsSync(`${shipped}/${d}`)).flatMap((d) => readdirSync(`${shipped}/${d}`).map((f) => hash(readFileSync(`${shipped}/${d}/${f}`).toString("base64")))) : []);
 const cache = new Map<string, unknown>(), running = new Map<string, Promise<unknown>>();
 
 type Job = { files: Clip[]; text?: string; run: () => Promise<unknown> };

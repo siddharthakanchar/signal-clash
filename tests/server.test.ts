@@ -32,8 +32,8 @@ it("refuses a chart that is not a PDF or a picture", async () => {
 it("keeps part of the day for visitors when the sample clips are read live", async () => {
   const sample = (id: string) => ({ live: true, clip: { mimeType: "video/mp4", data: readFileSync(`public/clips/${id}.mp4`).toString("base64") } });
   const seen = [];
-  for (const id of ["north-stop", "north-raise", "north-lower", "north-rotate", "north-finished"]) seen.push((await post("/api/read", sample(id), "3")).status);
-  expect(seen).toEqual([200, 200, 200, 200, 429]);
+  for (const id of ["north-stop", "north-raise", "north-lower", "north-rotate", "north-finished", "north-attention"]) seen.push((await post("/api/read", sample(id), "3")).status);
+  expect(seen).toEqual([200, 200, 200, 200, 200, 429]);
   expect((await post("/api/read", { clip: clip("mine") }, "4")).status).toBe(200);
 });
 it("uses the recorded answer for a sample clip, and says when it was recorded", async () => {
