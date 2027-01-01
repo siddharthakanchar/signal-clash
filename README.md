@@ -8,7 +8,26 @@ Finds the hand signals that mean different things to two work crews, before thos
 4. **A solver** finds a shared set with no confusable pair and as little relearning as it can. Both crews must approve it.
 5. **Workers** are checked on the signals that changed: reading them, and giving them on camera. The job stays blocked until both crews pass.
 
-Started on 1 January 2027 for the Gemini New Year Virtual Hackathon. The two sample crews are invented, and their clips are drawn by `scripts/make-clips.ts`, not filmed.
+**Live app:** https://signal-clash.onrender.com (no sign-in). It opens on the clashes between two sample crews.
+
+The two sample crews are invented, and their clips are drawn by `scripts/make-clips.ts`, not filmed.
+
+## Where Gemini is used
+
+Every call is made by the server while the app runs, in `src/server/read.ts`, through the Gemini API's Interactions endpoint with a fixed JSON answer format.
+
+| Step | What Gemini gets | What it returns |
+| --- | --- | --- |
+| Read a signal, three times | A video clip, sampled at 8 frames a second | Arms, side, position, elbow, palm, hand shape and motion, plus any words spoken |
+| Match the meaning | The crew's own words, in any language | One of the app's commands, or "none of these" |
+| Second look | Two clips that look alike | Whether a worker could mistake one for the other, and why |
+| Check a worker | The worker's camera clip | The same movement details, which code compares with the agreed signal |
+
+Finding clashes, ranking danger and choosing the shared set are ordinary code in `src/core`, covered by tests.
+
+## Made for the hackathon
+
+Everything in this repository was started on 1 January 2027 for the Gemini New Year Virtual Hackathon. No earlier project or starter template was used. Claude Code was used as a coding assistant. Third-party parts are the npm packages in `package.json` (among them React, Express, Vite, Zod and Google's `@google/genai`) and the Open Sans font (SIL Open Font License).
 
 ## Run it
 
