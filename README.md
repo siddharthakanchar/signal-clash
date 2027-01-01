@@ -20,6 +20,8 @@ GEMINI_API_KEY=... npm start     # http://localhost:8787
 
 Without a key the app opens with the sample crews' scripted movements, and says so. Reading clips and camera checks stay off.
 
+`render.yaml` and the Dockerfile put it online as one free web service on Render. Set `GEMINI_API_KEY` there, never in the repository.
+
 | Command | What it does |
 | --- | --- |
 | `npm test` | Tests the comparison, danger ranking and solver |
@@ -50,7 +52,7 @@ The app runs the second look by itself for every pair that looks alike. Until it
 
 This is a small test on old, low-resolution film: one cyclist and a few flaggers, and one kind of clash.
 
-Settings: `GEMINI_ROUTE=bearer` (sends the key as a Bearer token, needs ffmpeg), `GEMINI_MODEL` (default `gemini-helium`), `PORT`, `CALLS_PER_10_MIN` (per visitor, default 80).
+Settings: `GEMINI_ROUTE=bearer` (sends the key as a Bearer token, needs ffmpeg), `GEMINI_MODEL` (default `gemini-helium`), `PORT`, `CALLS_PER_10_MIN` (Gemini calls per visitor, default 150), `CALLS_PER_DAY` (Gemini calls for everyone together, default 400).
 
 ## Film credits
 

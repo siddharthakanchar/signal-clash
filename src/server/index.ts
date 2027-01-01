@@ -1,10 +1,12 @@
 import express from "express";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
+import { createLimits } from "./limits.ts";
 import { hasKey, lookTwice, MODEL, readMeaning, readSignal, type Clip } from "./read.ts";
 
 const app = express();
 app.set("trust proxy", 1);
+app.disable("x-powered-by");
 app.use(express.json({ limit: "12mb" }));
 
 const MAX_CLIP = 5_000_000; // base64 characters, about 3.7 MB
@@ -18,27 +20,28 @@ function clip(v: unknown): Clip {
 }
 class BadRequest extends Error {}
 
-// Per-visitor limit, so that one person cannot use up the key.
-const hits = new Map<string, number[]>();
-const LIMIT = Number(process.env.CALLS_PER_10_MIN ?? 80);
-function allow(ip: string) {
-  const now = Date.now(), recent = (hits.get(ip) ?? []).filter((t) => now - t < 600_000);
-  if (hits.size > 5000) hits.clear();
-  if (recent.length >= LIMIT) return false;
-  hits.set(ip, [...recent, now]);
-  return true;
-}
+// Counted in calls to Gemini: reading one clip takes three. Gemini reading all 24 sample clips takes 72.
+const limits = createLimits(Number(process.env.CALLS_PER_10_MIN ?? 150), Number(process.env.CALLS_PER_DAY ?? 400));
+// Render sits behind Cloudflare, which puts the visitor's address here.
+const visitor = (req: express.Request) => req.get("cf-connecting-ip") ?? req.ip ?? "?";
 
 // The same clip always gives the same answer, and costs one call.
-const cache = new Map<string, unknown>();
-const route = (path: string, run: (body: Record<string, unknown>) => Promise<unknown>) =>
+const cache = new Map<string, unknown>(), running = new Map<string, Promise<unknown>>();
+const route = (path: string, calls: number, run: (body: Record<string, unknown>) => Promise<unknown>) =>
   app.post(path, async (req, res) => {
     if (!hasKey()) return void res.status(503).json({ error: "This server has no Gemini key yet." });
     const key = path + createHash("sha256").update(JSON.stringify(req.body ?? {})).digest("hex");
     if (cache.has(key)) return void res.json(cache.get(key));
-    if (!allow(req.ip ?? "?")) return void res.status(429).json({ error: "Too many requests. Wait a few minutes." });
     try {
-      const out = await run((req.body ?? {}) as Record<string, unknown>);
+      // Visitors who ask for the same thing at the same time share one answer.
+      let job = running.get(key);
+      if (!job) {
+        const refused = limits.take(visitor(req), calls);
+        if (refused) return void res.status(429).json({ error: refused });
+        job = run((req.body ?? {}) as Record<string, unknown>).finally(() => running.delete(key));
+        running.set(key, job);
+      }
+      const out = await job;
       if (cache.size > 500) cache.delete(cache.keys().next().value!);
       cache.set(key, out);
       res.json(out);
@@ -50,12 +53,12 @@ const route = (path: string, run: (body: Record<string, unknown>) => Promise<unk
   });
 
 app.get("/api/status", (_q, res) => void res.json({ gemini: hasKey(), model: MODEL }));
-route("/api/read", (b) => readSignal(clip(b.clip)));
-route("/api/meaning", (b) => {
+route("/api/read", 3, async (b) => readSignal(clip(b.clip)));
+route("/api/meaning", 1, async (b) => {
   if (typeof b.words !== "string" || !b.words.trim()) throw new BadRequest("Say or type what the signal means.");
   return readMeaning(b.words);
 });
-route("/api/look", (b) => lookTwice(clip(b.a), clip(b.b)));
+route("/api/look", 1, async (b) => lookTwice(clip(b.a), clip(b.b)));
 
 if (existsSync("dist")) app.use(express.static("dist"));
 const port = Number(process.env.PORT ?? 8787);

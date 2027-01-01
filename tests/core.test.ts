@@ -1,3 +1,4 @@
+import { createLimits } from "../src/server/limits.ts";
 import { combine } from "../src/core/vote.ts";
 import { describe, expect, it } from "vitest";
 import { agree, checksFor } from "../src/core/agree.ts";
@@ -78,4 +79,16 @@ it("three readings of one clip: each detail goes to the majority", () => {
   expect(r.movement).toEqual(right);
   expect(r.description).toBe("c");
   expect(combine([read(false, {}, "x"), read(true, {}, "y"), read(false, {}, "z")]).usable).toBe(false);
+});
+
+it("limits Gemini calls per visitor and per day, and resets the next day", () => {
+  let t = Date.parse("2027-01-10T10:00:00Z");
+  const l = createLimits(6, 10, () => t);
+  expect(l.take("a", 3)).toBeNull();
+  expect(l.take("a", 3)).toBeNull();
+  expect(l.take("a", 1)).toMatch("Wait a few minutes");
+  expect(l.take("b", 3)).toBeNull();
+  expect(l.take("c", 3)).toMatch("Today's Gemini limit");
+  t += 24 * 3600_000;
+  expect(l.take("a", 3)).toBeNull();
 });
