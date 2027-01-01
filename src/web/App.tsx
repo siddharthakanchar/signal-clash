@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { agree, checksFor, type Choice } from "../core/agree.ts";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { agree, checksFor, closePairs, type Agreement, type Choice } from "../core/agree.ts";
 import { CLASH, compareCrews, pairId, signalDistance, worstWay, type Comparison, type Pair } from "../core/compare.ts";
 import { DELTA, NORTH } from "../core/samples.ts";
-import { COMMANDS, LABEL, type Command, type Crew, type Signal } from "../core/types.ts";
+import { EU, OSHA } from "../core/standards.ts";
+import { COMMANDS, LABEL, type Command, type Crew, type Movement, type Signal } from "../core/types.ts";
 import { LOOK_DELTA, LOOK_NORTH } from "../figure/figure.ts";
 import * as api from "./api.ts";
 import { Landing } from "./Landing.tsx";
 import { Recorder } from "./Recorder.tsx";
+import { TryIt } from "./TryIt.tsx";
 import { useSecondLook, type SecondLook } from "./useSecondLook.ts";
 import { describe, sideNote } from "./words.ts";
 import { calm, Worker } from "./Worker.tsx";
@@ -15,67 +17,95 @@ const STEPS = ["Crews", "Clashes", "Agree", "Check"] as const;
 type Step = (typeof STEPS)[number];
 /** The address holds the page, so the phone's back button and shared links work. An empty one is the landing page. */
 const pageOf = (hash: string): Step | undefined => STEPS.find((s) => `#/${s.toLowerCase()}` === hash);
+const TRY = "#/try";
 const goTo = (s: Step) => { location.hash = `/${s.toLowerCase()}`; };
 type Passed = Record<string, { watch: boolean; show: boolean }>;
-const lookOf = (crew: Crew) => (crew.id === "north" ? LOOK_NORTH : LOOK_DELTA);
+/** Each pair has a green crew and a teal one. */
+const colour = (crew: Crew) => (crew.id === "north" || crew.id === "osha" ? "green" : "teal");
+const lookOf = (crew: Crew) => (colour(crew) === "green" ? LOOK_NORTH : LOOK_DELTA);
+/** The two pairs that ship with the app. On a job under US rules the published US signals are kept wherever they are safe to keep. */
+const PAIRS = {
+  rules: { label: "US and European rules", crews: [OSHA, EU], prefer: "a" },
+  sample: { label: "Invented sample crews", crews: [NORTH, DELTA], prefer: undefined },
+} as const;
+type PairName = keyof typeof PAIRS;
 
 export function App() {
-  const [step, show] = useState(() => pageOf(location.hash));
+  const [step, show] = useState(() => pageOf(location.hash)), [trying, setTrying] = useState(location.hash === TRY);
   const [opened, setOpened] = useState(!!step);
-  const [north, setNorth] = useState(NORTH);
-  const [delta, setDelta] = useState(DELTA);
+  const [crewA, setCrewA] = useState<Crew>(OSHA);
+  const [crewB, setCrewB] = useState<Crew>(EU);
+  const [pair, setPair] = useState<PairName>("rules"), { prefer } = PAIRS[pair];
   const [source, setSource] = useState<"script" | "gemini">("script");
   const [reading, setReading] = useState(false);
   const [reply, setReply] = useState<boolean>(), gemini = !!reply;
   const [progress, setProgress] = useState(""), [at, setAt] = useState("");
-  const [approved, setApproved] = useState<{ north: boolean; delta: boolean }>({ north: false, delta: false });
+  const [approved, setApproved] = useState<{ a: boolean; b: boolean }>({ a: false, b: false });
   const [passed, setPassed] = useState<Passed>({});
   useEffect(() => void api.status().then((s) => setReply(s.gemini)), []);
 
-  const alike = useMemo(() => compareCrews(north, delta).alike, [north, delta]);
+  const alike = useMemo(() => compareCrews(crewA, crewB).alike, [crewA, crewB]);
   // Movements change one by one while Gemini reads the crews, so the second look waits for that to finish.
   // It also waits until the tool is opened, so reading the landing page costs no Gemini calls.
   const second = useSecondLook(alike, opened && gemini && !reading), { confirmed } = second;
-  const result = useMemo(() => compareCrews(north, delta, confirmed), [north, delta, confirmed]);
-  const agreement = useMemo(() => agree(north, delta, confirmed), [north, delta, confirmed]);
+  const result = useMemo(() => compareCrews(crewA, crewB, confirmed), [crewA, crewB, confirmed]);
+  const [apart, setApart] = useState<[Movement, Movement][]>([]);
+  const agreement = useMemo(() => agree(crewA, crewB, confirmed, { prefer, apart }), [crewA, crewB, confirmed, prefer, apart]);
+  // The proposed set gets its own second look once the crews reach it. Anything Gemini could confuse there is kept apart, and the set is solved again.
+  const inside = useMemo(() => agreement ? closePairs(agreement).map((p) => ({ ...p, a: withClip(p.a, agreement, crewA, crewB), b: withClip(p.b, agreement, crewA, crewB) })) : [], [agreement, crewA, crewB]);
+  const [reached, setReached] = useState(step === "Agree");
+  const inner = useSecondLook(inside, reached && gemini && !reading && !second.open && !second.failed);
+  useEffect(() => {
+    const found = inside.filter((p) => inner.confirmed.has(pairId(p)));
+    setApart((old) => { const more = found.filter((p) => !old.some(([x, y]) => x === p.a.movement && y === p.b.movement)); return more.length ? [...old, ...more.map((p): [Movement, Movement] => [p.a.movement, p.b.movement])] : old; });
+  }, [inner.confirmed, inside]);
+  const looks: Looking = { open: second.open + inner.open, failed: second.failed + inner.failed, total: second.total + (inner.open || inner.failed ? inner.total : 0), retry: () => { second.retry(); inner.retry(); } };
   // Any change to the signals makes earlier approvals and checks worthless.
   const change = (id: string, next: (c: Crew) => Crew) => {
-    (id === "north" ? setNorth : setDelta)(next);
-    setApproved({ north: false, delta: false });
+    (id === crewA.id ? setCrewA : setCrewB)(next);
+    setApart([]);
+    setApproved({ a: false, b: false });
     setPassed({});
   };
 
+  const swap = (name: PairName) => {
+    const [x, y] = PAIRS[name].crews;
+    setPair(name); setCrewA(x); setCrewB(y); setSource("script"); setProgress(""); setAt(""); setApart([]); setApproved({ a: false, b: false }); setPassed({});
+  };
+
   // A newly found clash changes the shared set, so the crews have to approve again.
-  useEffect(() => { setApproved({ north: false, delta: false }); setPassed({}); }, [second.confirmedIds]);
+  useEffect(() => { setApproved({ a: false, b: false }); setPassed({}); }, [second.confirmedIds, apart]);
 
   useEffect(() => {
-    const move = () => show(pageOf(location.hash));
+    const move = () => { show(pageOf(location.hash)); setTrying(location.hash === TRY); };
     addEventListener("hashchange", move);
     return () => removeEventListener("hashchange", move);
   }, []);
   const first = useRef(true);
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = step ? `${step} | Signal Clash` : "Signal Clash";
+    document.title = step ? `${step} | Signal Clash` : trying ? "Your signal | Signal Clash" : "Signal Clash";
     if (step) setOpened(true);
+    if (step === "Agree") setReached(true);
     // Keyboard and screen-reader users start at the new page's heading.
     if (!first.current) document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
     first.current = false;
-  }, [step]);
+  }, [step, trying]);
   // Nobody can approve a set that may still change, or one whose comparison failed.
-  const wait = reply === undefined || reading || second.open > 0 || second.failed > 0;
-  const ready = !wait && approved.north && approved.delta;
+  const wait = reply === undefined || reading || looks.open > 0 || looks.failed > 0;
+  const ready = !wait && approved.a && approved.b;
   const done = (crew: Crew, kind: "watch" | "show") => !!agreement && checksFor(crew, agreement).every((c) => passed[`${crew.id}:${c.command}`]?.[kind]);
-  const watched = ready && done(north, "watch") && done(delta, "watch");
-  const shown = watched && done(north, "show") && done(delta, "show");
+  const watched = ready && done(crewA, "watch") && done(crewB, "watch");
+  const shown = watched && done(crewA, "show") && done(crewB, "show");
   const n = result.clashes.length;
-  const left = +!approved.north + +!approved.delta;
-  const job = shown ? "Cleared to start" : reading ? "Blocked: reading clips" : second.open ? "Blocked: comparing clips" : second.failed ? "Blocked: clips not compared"
+  const left = +!approved.a + +!approved.b;
+  const job = shown ? "Cleared to start" : reading ? "Blocked: reading clips" : looks.open ? "Blocked: comparing clips" : looks.failed ? "Blocked: clips not compared"
     : watched ? "Blocked: camera checks left" : ready ? "Blocked: checks left" : step === "Agree" && agreement ? `Blocked: ${left} ${left === 1 ? "approval" : "approvals"} left`
     : n ? `Blocked: ${n} ${n === 1 ? "clash" : "clashes"}` : "Blocked: no agreed set";
   const complete: Record<Step, boolean> = { Crews: !reading, Clashes: !wait && (ready || step === "Agree"), Agree: ready, Check: shown };
   const offline = reply === false;
 
+  if (trying) return <TryIt gemini={reply} />;
   if (!step) return <Landing />;
   return (
     <>
@@ -87,11 +117,11 @@ export function App() {
         <output aria-label="Job status" className={shown ? "job clear" : "job"}>{job}</output>
       </header>
       <main>
-        {step === "Crews" && <Crews crews={[north, delta]} change={change} gemini={gemini} source={source} setSource={setSource} reading={reading} setReading={setReading} progress={progress} setProgress={setProgress} next={() => goTo("Clashes")} />}
-        {step === "Clashes" && <Clashes at={at} setAt={setAt} offline={offline} north={north} delta={delta} result={result} second={second} next={() => goTo("Agree")} />}
-        {step === "Agree" && <Agree north={north} delta={delta} clashes={result.clashes.length} agreement={agreement} approved={approved} setApproved={setApproved} wait={wait} offline={offline} second={second} next={() => goTo("Check")} />}
+        {step === "Crews" && <Crews pair={pair} swap={swap} crews={[crewA, crewB]} change={change} gemini={gemini} source={source} setSource={setSource} reading={reading} setReading={setReading} progress={progress} setProgress={setProgress} next={() => goTo("Clashes")} />}
+        {step === "Clashes" && <Clashes at={at} setAt={setAt} offline={offline} crewA={crewA} crewB={crewB} result={result} second={second} next={() => goTo("Agree")} />}
+        {step === "Agree" && <Agree crewA={crewA} crewB={crewB} clashes={result.clashes.length} agreement={agreement} approved={approved} setApproved={setApproved} wait={wait} offline={offline} looks={looks} prefer={!!prefer} next={() => goTo("Check")} />}
         {step === "Check" && (ready && agreement
-          ? <Check cleared={shown} crews={[north, delta]} checks={(c) => checksFor(c, agreement)} all={agreement.choices} passed={passed} gemini={gemini}
+          ? <Check cleared={shown} crews={[crewA, crewB]} checks={(c) => checksFor(c, agreement)} all={agreement.choices} passed={passed} gemini={gemini}
               pass={(key, kind, ok) => setPassed((p) => ({ ...p, [key]: { ...(p[key] ?? { watch: false, show: false }), [kind]: ok } }))} />
           : <section className="empty"><h1 tabIndex={-1}>Both crews approve one set first</h1><button className="primary" onClick={() => goTo("Agree")}>Go to the shared set</button></section>)}
       </main>
@@ -104,40 +134,54 @@ export function App() {
 const COUNT = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const count = (n: number) => COUNT[n] ?? String(n);
 
+/** Gives a signal of the agreed set the clip of the crew it came from, so Gemini can look at it. */
+const withClip = (s: Signal, set: Agreement, a: Crew, b: Crew): Signal => {
+  const from = set.choices.find((c) => c.command === s.command)?.from;
+  return { ...s, clip: [a, b].find((c) => c.name === from)?.signals.find((t) => t.command === s.command)?.clip };
+};
+type Looking = Pick<SecondLook, "open" | "failed" | "total" | "retry">;
+/** Where a pair of crews comes from, in one line. */
+function Origin({ crews: [a, b] }: { crews: readonly [Crew, Crew] }) {
+  if (a.source && b.source) return <>From the published <a href={a.source.url} target="_blank" rel="noreferrer">US</a> and <a href={b.source.url} target="_blank" rel="noreferrer">European</a> rules.</>;
+  return a.id === "north" ? <>Invented sample crews.</> : null;
+}
+
 /** One line of finding, and at most one line of support. */
 const Headline = ({ title, children }: { title: string; children?: ReactNode }) => <div className="headline"><h1 tabIndex={-1}>{title}</h1>{children}</div>;
 /** What is left to decide on this page, always in the same place. */
 const Decision = ({ note, children }: { note?: ReactNode; children: ReactNode }) => <div className="decision"><div className="note">{note}</div><div className="row">{children}</div></div>;
 const Arrow = () => <svg className="arrow" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12H112M102 3l11 9-11 9" /></svg>;
 
-function Clashes({ at, setAt, offline, north, delta, result, second, next }: { at: string; setAt: (id: string) => void; offline: boolean; north: Crew; delta: Crew; result: Comparison; second: SecondLook; next: () => void }) {
+function Clashes({ at, setAt, offline, crewA, crewB, result, second, next }: { at: string; setAt: (id: string) => void; offline: boolean; crewA: Crew; crewB: Crew; result: Comparison; second: SecondLook; next: () => void }) {
   const pair = result.clashes.find((p) => pairId(p) === at) ?? result.clashes[0];
   const every = (
-    <details open={second.failed > 0 || undefined}><summary>All {north.signals.length * delta.signals.length} comparisons</summary>
+    <details open={second.failed > 0 || undefined}><summary>All {crewA.signals.length * crewB.signals.length} comparisons</summary>
       <div className="every">
-        <Matrix north={north} delta={delta} result={result} selected={pair ? pairId(pair) : ""} select={(id) => { setAt(id); window.scrollTo({ top: 0 }); }} />
+        <Matrix crewA={crewA} crewB={crewB} result={result} selected={pair ? pairId(pair) : ""} select={(id) => { setAt(id); window.scrollTo({ top: 0 }); }} />
         <div>
           {result.alike.length > 0 && <><h3>{result.alike.length} close, but distinct</h3><ul className="alike">{result.alike.map((p) => <Alike key={pairId(p)} pair={p} second={second} />)}</ul></>}
           <h3>No signal for</h3>
-          <ul className="alike">{[[north, result.missingInA], [delta, result.missingInB]].map(([c, list]) => <li key={(c as Crew).id}><span>{(c as Crew).name}</span><small>{(list as Signal[]).map((s) => LABEL[s.command]).join(", ") || "Nothing missing"}</small></li>)}</ul>
+          <ul className="alike">{[[crewA, result.missingInA], [crewB, result.missingInB]].map(([c, list]) => <li key={(c as Crew).id}><span>{(c as Crew).name}</span><small>{(list as Signal[]).map((s) => LABEL[s.command]).join(", ") || "Nothing missing"}</small></li>)}</ul>
         </div>
       </div>
     </details>);
-  const decision = <Decision note={<LookStatus second={second} offline={offline} />}><button className="primary" onClick={next}>Agree one set</button></Decision>;
+  const decision = <Decision note={<LookStatus looks={second} offline={offline} />}><button className="primary" onClick={next}>Agree one set</button></Decision>;
   if (!pair) return <><Headline title={second.open ? "No clash found yet" : "No clashes found"}><p>Both crews still agree one set before work starts.</p></Headline>{every}{decision}</>;
   const way = worstWay(pair), critical = result.clashes.filter((p) => p.severity === "critical").length, n = result.clashes.length;
-  const [from, to] = way.sender === "a" ? [north, delta] : [delta, north];
+  const [from, to] = way.sender === "a" ? [crewA, crewB] : [crewB, crewA];
   return (
     <>
       <Headline title={`${count(n)} ${n === 1 ? "clash" : "clashes"} found.${critical ? ` ${critical === n ? "All" : count(critical)} ${critical === 1 ? "is" : "are"} critical.` : ""}`}>
-        <p>{north === NORTH && delta === DELTA ? "Invented sample crews. " : ""}{critical > 0 && "Critical means opposite orders."}</p></Headline>
+        <p><Origin crews={[crewA, crewB]} /> {critical > 0 && "Critical means opposite orders."}</p></Headline>
       <div className="board">
         <section className="stage" aria-live="polite">
           {([[from, way.meant, "signals", ""], [to, way.taken, "reads", pair.severity]] as const).map(([c, s, verb, tone]) => (
-            <figure key={verb} className={c.id}>
+            <figure key={verb} className={colour(c)}>
               <figcaption><span>{c.name} {verb}</span><strong className={tone}>{LABEL[s.command]}</strong><span>{sideNote(s.command) ?? (s.words !== LABEL[s.command] && <q>{s.words}</q>)}</span></figcaption>
               <Worker movement={s.movement} look={lookOf(c)} label={`${c.name} signal for ${LABEL[s.command]}`} />
+              {s.quote && <blockquote>“{s.quote}”</blockquote>}
             </figure>))}
+          <p className="same">{pair.distance === 0 ? "Same movement" : "Nearly the same movement"}</p>
         </section>
         <ol className="list">{result.clashes.map((p) => { const w = worstWay(p); return (
           <li key={pairId(p)}><button aria-pressed={p === pair} onClick={() => setAt(pairId(p))}>
@@ -151,7 +195,7 @@ function Clashes({ at, setAt, offline, north, delta, result, second, next }: { a
 }
 
 /** Every signal of one crew against every signal of the other. */
-function Matrix({ north, delta, result, selected, select }: { north: Crew; delta: Crew; result: Comparison; selected: string; select: (id: string) => void }) {
+function Matrix({ crewA, crewB, result, selected, select }: { crewA: Crew; crewB: Crew; result: Comparison; selected: string; select: (id: string) => void }) {
   const kind = new Map<string, string>();
   for (const p of result.alike) kind.set(pairId(p), "alike");
   for (const p of result.shared) kind.set(pairId(p), "shared");
@@ -159,8 +203,8 @@ function Matrix({ north, delta, result, selected, select }: { north: Crew; delta
   return (
     <div className="matrix-wrap">
       <table className="matrix">
-        <thead><tr><td><span className="north">{north.name}</span> / <span className="delta">{delta.name}</span></td>{delta.signals.map((s) => <th key={s.id} scope="col"><span>{LABEL[s.command]}</span></th>)}</tr></thead>
-        <tbody>{north.signals.map((a) => <tr key={a.id}><th scope="row">{LABEL[a.command]}</th>{delta.signals.map((b) => {
+        <thead><tr><td><span className="green">{crewA.name}</span> / <span className="teal">{crewB.name}</span></td>{crewB.signals.map((s) => <th key={s.id} scope="col"><span>{LABEL[s.command]}</span></th>)}</tr></thead>
+        <tbody>{crewA.signals.map((a) => <tr key={a.id}><th scope="row">{LABEL[a.command]}</th>{crewB.signals.map((b) => {
           const id = pairId({ a, b }), k = kind.get(id) ?? "", clash = k && k !== "alike" && k !== "shared";
           return <td key={b.id} className={k}>{clash ? <button aria-label={`${LABEL[a.command]} clashes with ${LABEL[b.command]}, ${k}`} aria-pressed={id === selected} onClick={() => select(id)} /> : k && <span className="sr">{k === "alike" ? "look alike" : "already shared"}</span>}</td>;
         })}</tr>)}</tbody>
@@ -176,7 +220,7 @@ function Alike({ pair, second }: { pair: Pair; second: SecondLook }) {
 }
 
 /** Says what Gemini's second look at the look-alike pairs is doing. */
-function LookStatus({ second, offline }: { second: SecondLook; offline: boolean }) {
+function LookStatus({ looks: second, offline }: { looks: Looking; offline: boolean }) {
   if (offline) return <p className="looks">Gemini is not connected. Close pairs are not compared and work stays blocked.</p>;
   if (second.open) return <p className="looks" role="status"><progress max={second.total} value={second.total - second.open} aria-label="Look-alike pairs compared" />Gemini is comparing {second.total} close pairs</p>;
   if (second.failed) return <p className="looks" role="status">{second.failed} close {second.failed === 1 ? "pair" : "pairs"} not compared. <button onClick={second.retry}>Try again</button></p>;
@@ -185,7 +229,7 @@ function LookStatus({ second, offline }: { second: SecondLook; offline: boolean 
 
 /* ---------- Crews ---------- */
 
-function Crews({ crews, change, gemini, source, setSource, reading, setReading, progress, setProgress, next }: { crews: Crew[]; change: (id: string, next: (c: Crew) => Crew) => void; gemini: boolean; source: string; setSource: (s: "gemini") => void; reading: boolean; setReading: (on: boolean) => void; progress: string; setProgress: (s: string) => void; next: () => void }) {
+function Crews({ pair, swap, crews, change, gemini, source, setSource, reading, setReading, progress, setProgress, next }: { pair: PairName; swap: (name: PairName) => void; crews: [Crew, Crew]; change: (id: string, next: (c: Crew) => Crew) => void; gemini: boolean; source: string; setSource: (s: "gemini") => void; reading: boolean; setReading: (on: boolean) => void; progress: string; setProgress: (s: string) => void; next: () => void }) {
   const shared = compareCrews(crews[0]!, crews[1]!).shared.length;
   const readAll = async () => {
     const jobs = crews.flatMap((c) => c.signals.filter((s) => s.clip).map((s) => ({ c, s })));
@@ -199,7 +243,7 @@ function Crews({ crews, change, gemini, source, setSource, reading, setReading, 
         try {
           const r = await api.read(await api.fetchClip(s.clip!));
           if (!r.usable) throw new Error(r.problem);
-          change(c.id, (x) => ({ ...x, signals: x.signals.map((t) => (t.id === s.id ? { ...t, movement: r.movement } : t)) }));
+          change(c.id, (x) => ({ ...x, signals: x.signals.map((t) => (t.id === s.id ? { ...t, movement: r.movement, doubt: r.doubt } : t)) }));
         } catch { failed++; }
         setProgress(`Gemini has read ${++n} of ${jobs.length} clips`);
       }
@@ -211,7 +255,8 @@ function Crews({ crews, change, gemini, source, setSource, reading, setReading, 
   return (
     <>
       <Headline title={`Two crews, ${crews[0]!.signals.length + crews[1]!.signals.length} signals. ${shared ? `Only ${count(shared).toLowerCase()} ${shared === 1 ? "is" : "are"} shared.` : "None are shared."}`}>
-        <p>{crews[0] === NORTH && crews[1] === DELTA ? "Invented sample crews. " : ""}{source === "gemini" ? "Gemini read every movement from its clip." : "Movements are scripted until Gemini reads the clips."}</p>
+        <div className="switch pairs" role="group" aria-label="Crews to compare">{(Object.keys(PAIRS) as PairName[]).map((k) => <button key={k} aria-pressed={k === pair} disabled={reading} onClick={() => swap(k)}>{PAIRS[k].label}</button>)}</div>
+        <p><Origin crews={crews} /> {source === "gemini" ? "Gemini read every movement from its clip." : "Clips are drawn, and movements are entered by hand until Gemini reads them."}</p>
         {gemini && source !== "gemini" && <button onClick={readAll} disabled={reading}>Read clips with Gemini</button>}
         {progress && <p role="status">{progress}</p>}</Headline>
       <div className="cols">{crews.map((c) => <CrewCard key={c.id} crew={c} change={change} gemini={gemini} />)}</div>
@@ -223,7 +268,7 @@ function Crews({ crews, change, gemini, source, setSource, reading, setReading, 
 function CrewCard({ crew, change, gemini }: { crew: Crew; change: (id: string, next: (c: Crew) => Crew) => void; gemini: boolean }) {
   const [adding, setAdding] = useState(false);
   return (
-    <section className={`crew ${crew.id}`}>
+    <section className={`crew ${colour(crew)}`}>
       <h2>{crew.name}<small>{crew.language}, {crew.signals.length} signals</small></h2>
       <ul className="clips">{crew.signals.map((s) => (
         <li key={s.id}>
@@ -262,10 +307,10 @@ function AddSignal({ crew, close, save }: { crew: Crew; close: () => void; save:
       {busy && <p role="status">{busy}</p>}{error && <p role="alert">{error}</p>}
       {reading && <div className="confirm">
         <Worker movement={reading.movement} look={lookOf(crew)} label="The movement as Gemini read it" />
-        <div><p>Gemini saw: {reading.description}</p>
+        <div><p>Gemini saw: {reading.description}{reading.votes && ` ${reading.votes.agreed} of ${reading.votes.of} readings agree.`}</p>
           <label>What the crew says<input value={words} onChange={(e) => setWords(e.target.value)} /></label>
           <label>Meaning, confirmed by the crew<select value={command} onChange={(e) => setCommand(e.target.value as Command)}><option value="">Choose</option>{COMMANDS.map((c) => <option key={c} value={c}>{LABEL[c]}</option>)}</select></label>
-          <button className="primary" disabled={!command} onClick={() => command && save({ id: `${crew.id}-${command}`, command, words: words || LABEL[command], movement: reading.movement, clip: filmed && URL.createObjectURL(filmed) })}>That is right</button></div>
+          <button className="primary" disabled={!command} onClick={() => command && save({ id: `${crew.id}-${command}`, command, words: words || LABEL[command], movement: reading.movement, doubt: reading.doubt, clip: filmed && URL.createObjectURL(filmed) })}>That is right</button></div>
       </div>}
     </div>
   );
@@ -273,30 +318,32 @@ function AddSignal({ crew, close, save }: { crew: Crew; close: () => void; save:
 
 /* ---------- Agree ---------- */
 
-function Agree({ north, delta, clashes, agreement, approved, setApproved, wait, offline, second, next }: { north: Crew; delta: Crew; clashes: number; agreement: ReturnType<typeof agree>; approved: { north: boolean; delta: boolean }; setApproved: (a: { north: boolean; delta: boolean }) => void; wait: boolean; offline: boolean; second: SecondLook; next: () => void }) {
+function Agree({ crewA, crewB, clashes, agreement, approved, setApproved, wait, offline, looks, prefer, next }: { crewA: Crew; crewB: Crew; clashes: number; agreement: ReturnType<typeof agree>; approved: { a: boolean; b: boolean }; setApproved: (a: { a: boolean; b: boolean }) => void; wait: boolean; offline: boolean; looks: Looking; prefer: boolean; next: () => void }) {
   if (!agreement) return <section className="empty"><h1 tabIndex={-1}>No safe shared set exists</h1><p>Replace one of the signals that look alike, then try again.</p></section>;
-  const all = agreement.choices.length, sides = [["north", north, agreement.changesA], ["delta", delta, agreement.changesB]] as const;
-  const signed = !wait && approved.north && approved.delta;
+  const all = agreement.choices.length, sides = [["a", crewA, agreement.changesA], ["b", crewB, agreement.changesB]] as const;
+  // A published standard is kept as it is, even where two of its own signals are close.
+  const near = closePairs(agreement).filter((p) => p.distance <= CLASH), close = near.length > 0 && `${[...new Set(near.map((p) => LABEL[p.a.command]))].join(" and ")} stays close to ${near.map((p) => LABEL[p.b.command].toLowerCase()).join(" and ")}`;
+  const signed = !wait && approved.a && approved.b;
   return (
     <>
-      <Headline title={signed ? "Both crews approved one set." : `This set would ${clashes ? `remove ${clashes === 1 ? "the clash" : `all ${count(clashes).toLowerCase()} clashes`}` : "keep both crews clear of clashes"}.`} />
-      <p className="print-only">{signed && !offline ? `Approved by ${north.name} and ${delta.name}. Workers must still pass their checks.` : signed ? "Approved, but close pairs were not compared. Do not use on site." : "Draft. Not approved by both crews. Do not use on site."}</p>
+      <Headline title={signed ? "Both crews approved one set." : `This set would ${clashes ? `remove ${clashes === 1 ? "the clash" : `all ${count(clashes).toLowerCase()} clashes`}` : "keep both crews clear of clashes"}.`}>{prefer && <p>It keeps every US signal, for a job under US rules.{close && ` ${close}, as published.`}</p>}</Headline>
+      <p className="print-only">{signed && !offline ? `Approved by ${crewA.name} and ${crewB.name}. Workers must still pass their checks.` : signed ? "Approved, but close pairs were not compared. Do not use on site." : "Draft. Not approved by both crews. Do not use on site."}</p>
       <section className="impact">
-        <div className="swing"><div><b>{clashes}</b><span>clashes today</span></div><Arrow /><div><b className="good">0</b><span>in this set</span></div></div>
+        <div className="swing"><div><b>{clashes}</b><span>clashes today</span></div><Arrow /><div><b className="good">0</b><span>between crews</span></div></div>
         <div className="bars">{sides.map(([k, c, n]) => (
-          <div key={k} className={k}><h3>{c.name}</h3><div className="bar" role="img" aria-label={`${c.name} keeps ${all - n} signals and learns ${n}`}><span style={{ flexGrow: all - n }}>keeps {all - n}</span><span className="new" style={{ flexGrow: n }}>learns {n}</span></div></div>))}</div>
+          <div key={k} className={colour(c)}><h3>{c.name}</h3><div className="bar" role="img" aria-label={`${c.name} keeps ${all - n} signals and learns ${n}`}><span style={{ flexGrow: all - n }}>keeps {all - n}</span><span className="new" style={{ flexGrow: n }}>learns {n}</span></div></div>))}</div>
       </section>
-      <ul className="set">{agreement.choices.map((c) => (
+      <ul className="set" style={{ "--across": Math.ceil(all / 2) } as CSSProperties}>{agreement.choices.map((c) => (
         <li key={c.command}>
-          <Worker movement={c.movement} look={c.from === north.name ? LOOK_NORTH : c.from === delta.name ? LOOK_DELTA : NEW_LOOK} label={`Agreed signal for ${LABEL[c.command]}`} />
+          <Worker movement={c.movement} look={c.from === crewA.name ? LOOK_NORTH : c.from === crewB.name ? LOOK_DELTA : NEW_LOOK} label={`Agreed signal for ${LABEL[c.command]}`} />
           <b>{LABEL[c.command]}</b>{sideNote(c.command) && <small>{sideNote(c.command)}</small>}
           <small className="print-only">{describe(c.movement)}</small>
-          <span className="learn">{c.relearnA && c.relearnB ? <i>Both learn</i> : c.relearnA ? <i className="north">{north.name} learns</i> : c.relearnB ? <i className="delta">{delta.name} learns</i> : <i>Both know it</i>}</span>
+          <span className="learn">{c.relearnA && c.relearnB ? <i>Both learn</i> : c.relearnA ? <i className="green">{crewA.name} learns</i> : c.relearnB ? <i className="teal">{crewB.name} learns</i> : <i>Both know it</i>}</span>
         </li>
       ))}</ul>
       <button className="quiet print" onClick={() => print()}>Print this set</button>
-      <div className="decision approve"><div className="note">{second.open || second.failed || offline ? <LookStatus second={second} offline={offline} /> : wait ? <p role="status">Approval opens when Gemini has finished.</p> : null}</div>
-        <div className="row">{sides.map(([k, c]) => <label key={k} className={k}><input type="checkbox" disabled={wait} checked={!wait && approved[k]} onChange={(e) => setApproved({ ...approved, [k]: e.target.checked })} /><span>{c.name} approves</span></label>)}
+      <div className="decision approve"><div className="note">{looks.open || looks.failed || offline ? <LookStatus looks={looks} offline={offline} /> : wait ? <p role="status">Approval opens when Gemini has finished.</p> : null}</div>
+        <div className="row">{sides.map(([k, c]) => <label key={k} className={colour(c)}><input type="checkbox" disabled={wait} checked={!wait && approved[k]} onChange={(e) => setApproved({ ...approved, [k]: e.target.checked })} /><span>{c.name} approves</span></label>)}
           <button className="primary" disabled={!signed} onClick={next}>Check the workers</button></div></div>
     </>
   );
@@ -313,16 +360,18 @@ function Check({ crews, checks, all, passed, pass, gemini, cleared }: { cleared:
   // On a phone the two checks take turns; side by side elsewhere.
   const [kind, setKind] = useState<"watch" | "show">("watch");
   const over = (c: Crew) => !left("watch", c).length && !left("show", c).length, other = crews[1 - who]!;
+  const proved = list.filter((c) => { const p = passed[`${crew.id}:${c.command}`]; return p?.watch && p.show; });
   if (cleared) return <section className="cleared"><h1 tabIndex={-1}>Cleared to start.</h1><p>Both crews approved one set and passed every check.</p><small>Recorded per crew, not per worker. It supports your site safety checks and does not replace them.</small><a className="button" href="#/agree">See the agreed set</a></section>;
   return (
     <>
       <Headline title="Work stays blocked until both crews pass."><p>Each crew is checked only on the signals that changed for it.</p></Headline>
-      <div className="tabs" role="group" aria-label="Crew">{crews.map((c, i) => <button key={c.id} className={c.id} aria-pressed={i === who} onClick={() => { setWho(i); setKind("watch"); }}><b>{c.name}</b><span>Read {total(c, "watch")}</span><span>On camera {total(c, "show")}</span></button>)}</div>
+      <div className="tabs" role="group" aria-label="Crew">{crews.map((c, i) => <button key={c.id} className={colour(c)} aria-pressed={i === who} onClick={() => { setWho(i); setKind("watch"); }}><b>{c.name}</b><span>Read {total(c, "watch")}</span><span>On camera {total(c, "show")}</span></button>)}</div>
       <div className="switch" role="group" aria-label="Check">{(["watch", "show"] as const).map((k) => <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{k === "watch" ? "Read" : "On camera"}</button>)}</div>
       <div className={`cols checks ${kind}`}>
         <Watch key={crew.id} crew={crew} list={left("watch")} total={list.length} all={all} onPass={(c) => pass(`${crew.id}:${c}`, "watch", true)} />
         <Show key={`s${crew.id}`} crew={crew} list={left("show")} total={list.length} gemini={gemini} onPass={(c) => pass(`${crew.id}:${c}`, "show", true)} />
       </div>
+      {proved.length > 0 && !over(crew) && <p className="proved" role="status"><b>“{LABEL[proved.at(-1)!.command]}” is proved, read and given.</b> {list.length - proved.length} more for this crew before work can start.</p>}
       {over(crew) && !over(other) && <Decision note={<p role="status">{crew.name} passed.</p>}><button className="primary" onClick={() => { setWho(1 - who); setKind("watch"); }}>Next: {other.name}</button></Decision>}
     </>
   );
