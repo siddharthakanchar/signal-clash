@@ -12,6 +12,15 @@ Finds the hand signals that mean different things to two work crews, before thos
 
 The two sample crews are invented, and their clips are drawn by `scripts/make-clips.ts`, not filmed.
 
+## Why it matters
+
+Published standards already disagree. In the US crane standard, one arm held out to the side, palm down, swinging back and forth means "Stop" ([OSHA 1926 Subpart CC, Appendix A](https://osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartCCAppA)). In the UK regulations that follow the EU directive, one arm held out to the side, palm down, making small slow movements means "Right" or "Left" ([SI 1996/341, Schedule 1](https://legislation.gov.uk/uksi/1996/341/schedule/1/part/IX/made)). The two movements are nearly the same, not identical. We found no accident caused by this pair.
+
+- In a 2026 National Safety Council survey of 376 US crane professionals, about six in ten named inconsistent signalling as a common challenge ([report](https://www.nsc.org/getmedia/1e1c43ef-83dc-4d81-89f7-152b890781f3/wtz-report-certification-crane-ops.pdf)). That is opinion, not a measured error rate.
+- When US crane crews use non-standard hand signals, OSHA already requires the signal person, operator and lift director to agree on them before the operation ([1926.1419(c)(2)](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1419)).
+
+We expect the first user to be the lift director on a US construction site. We have not interviewed any customers.
+
 ## Where Gemini is used
 
 Every call is made by the server while the app runs, in `src/server/read.ts`, through the Gemini API's Interactions endpoint with a fixed JSON answer format.
@@ -86,5 +95,6 @@ Used for testing only; the clips are not in this repository.
 ## Limits
 
 - It reports the clashes it found. It does not certify that a site is safe.
+- Its worker check is not an OSHA signal-person qualification.
 - The distance weights and thresholds in `src/core/compare.ts` are design choices, not measured human error rates.
 - It covers hand signals only, not whistles, flags or radio words.
