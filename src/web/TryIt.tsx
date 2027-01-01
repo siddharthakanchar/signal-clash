@@ -2,6 +2,7 @@ import { useState } from "react";
 import { readBy } from "../core/compare.ts";
 import { EU, OSHA } from "../core/standards.ts";
 import { LABEL, type Command, type Crew, type Movement } from "../core/types.ts";
+import { onDay } from "./words.ts";
 import { Recorder } from "./Recorder.tsx";
 import { ThemeSwitch } from "./Theme.tsx";
 import * as api from "./api.ts";
@@ -40,7 +41,7 @@ export function TryIt({ gemini }: { gemini: boolean | undefined }) {
             <video src={took.url} autoPlay muted loop playsInline controls aria-label="The clip Gemini read" />
             <div><h2>What Gemini saw</h2><p>{took.reading.description}</p>
               <dl>{ROWS.map(([k, label]) => <div key={k} style={{ display: "contents" }}><dt>{label}</dt><dd>{took.reading.movement[k].replaceAll("-", " ")}</dd></div>)}</dl>
-              <p><small>{took.reading.votes && `${took.reading.votes.agreed} of ${took.reading.votes.of} readings agree on every detail. `}{took.reading.recorded && `Gemini’s answer from ${took.reading.recorded}. `}Gemini was not told what it means.</small></p>
+              <p><small>{took.reading.votes && `${took.reading.votes.agreed} of ${took.reading.votes.of} readings agree on every detail. `}{took.reading.recorded && `Gemini’s answer, recorded ${onDay(took.reading.recorded)}. `}Gemini was not told what it means.</small></p>
               {took.reading.recorded && <button onClick={async () => take(await fetch(took.url).then((r) => r.blob()), true)}>Read it live</button>}</div>
           </section></>}
         {camera ? <Recorder audio={false} onClip={take} onClose={() => setCamera(false)} /> : <div className="row">

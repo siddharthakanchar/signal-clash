@@ -13,3 +13,6 @@ export const describe = (m: Movement) => [
 
 /** Left and right belong to the person signalling, which looks reversed to whoever faces them. */
 export const sideNote = (c: Command) => (c === "move-left" ? "signaller’s left" : c === "move-right" ? "signaller’s right" : undefined);
+
+/** "2027-01-01" as "1 January 2027". */
+export const onDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
