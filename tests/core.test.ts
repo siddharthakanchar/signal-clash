@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { agree, checksFor } from "../src/core/agree.ts";
-import { CLASH, compareCrews, distance, severity, signalDistance } from "../src/core/compare.ts";
+import { CLASH, compareCrews, distance, severity, signalDistance, worstWay } from "../src/core/compare.ts";
 import { DELTA, NORTH, PLANTED } from "../src/core/samples.ts";
 
 const names = (ps: { a: { command: string }; b: { command: string } }[]) => ps.map((p) => `${p.a.command}/${p.b.command}`).sort();
@@ -32,6 +32,14 @@ describe("severity", () => {
     expect(severity("stop", "lower")).toBe("critical");
     expect(severity("raise", "lower")).toBe("critical");
     expect(severity("stop", "emergency-stop")).toBe("moderate");
+  });
+});
+
+describe("worst way round", () => {
+  it("always has the stop signal being missed, whichever crew gives it", () => {
+    const stop = NORTH.signals[0]!, right = DELTA.signals[5]!;
+    expect(worstWay({ a: stop, b: right })).toMatchObject({ sender: "a", meant: stop, taken: right });
+    expect(worstWay({ a: right, b: stop })).toMatchObject({ sender: "b", meant: stop, taken: right });
   });
 });
 

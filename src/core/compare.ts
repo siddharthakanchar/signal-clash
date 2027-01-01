@@ -52,6 +52,14 @@ export function severity(a: Command, b: Command): Severity {
   return halt || move ? "high" : "moderate";
 }
 
+/** The more dangerous way round: who signals, and who acts on the wrong meaning. */
+export function worstWay(p: { a: Signal; b: Signal }): { sender: "a" | "b"; meant: Signal; taken: Signal } {
+  // Missing a "stop" or "slow down" is worse than stopping when nobody asked.
+  const calm = (c: Command) => (HALT.includes(c) ? 3 : c === "slow-down" ? 2 : c === "attention" ? 1 : 0);
+  const aSends = calm(p.a.command) >= calm(p.b.command);
+  return aSends ? { sender: "a", meant: p.a, taken: p.b } : { sender: "b", meant: p.b, taken: p.a };
+}
+
 export type Pair = { a: Signal; b: Signal; distance: number; severity: Severity };
 export type Comparison = {
   clashes: Pair[];

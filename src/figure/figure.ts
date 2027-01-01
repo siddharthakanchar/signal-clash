@@ -5,8 +5,8 @@ export type Ctx = Pick<CanvasRenderingContext2D, "save" | "restore" | "beginPath
   fillStyle: unknown; strokeStyle: unknown; lineWidth: number; lineCap: unknown; lineJoin: unknown;
 };
 export type Look = { vest: string; stripe: string; helmet: string; sleeve: string; trousers: string; skin: string; palm: string; back: string; ground?: string; sky?: string };
-export const LOOK_NORTH: Look = { vest: "#f26b1d", stripe: "#f4f1d0", helmet: "#f7f7f2", sleeve: "#2c4a6b", trousers: "#26384d", skin: "#b9835a", palm: "#ffd23f", back: "#3a3f45" };
-export const LOOK_DELTA: Look = { vest: "#b6d61c", stripe: "#f5f5f0", helmet: "#1f6fb2", sleeve: "#5b4a3f", trousers: "#37312d", skin: "#8a5a3b", palm: "#ffd23f", back: "#3a3f45" };
+export const LOOK_NORTH: Look = { vest: "#7db32f", stripe: "#eef3e4", helmet: "#ffffff", sleeve: "#7c8a92", trousers: "#5d6a72", skin: "#b9835a", palm: "#ffd23f", back: "#e2602c" };
+export const LOOK_DELTA: Look = { vest: "#1a7f92", stripe: "#e6f1f3", helmet: "#f2c230", sleeve: "#9a8f82", trousers: "#70675c", skin: "#8a5a3b", palm: "#ffd23f", back: "#e2602c" };
 
 type P = { x: number; y: number };
 const UPPER = 46, FORE = 44;
@@ -126,7 +126,7 @@ export function drawWorker(c: Ctx, w: number, h: number, m: Movement, look: Look
   // Legs
   c.strokeStyle = look.trousers; c.lineWidth = 19; c.lineCap = "round";
   for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 12, 34); c.lineTo(s * 15, 112); c.stroke(); }
-  c.fillStyle = "#1c1c1c";
+  c.fillStyle = "#6b4a2f";
   for (const s of [-1, 1]) { c.beginPath(); c.roundRect(s * 17 - 13, 110, 26, 13, 5); c.fill(); }
   // The viewer sees the signaller's right arm on screen left.
   const uses = (side: "left" | "right") => m.arms === "both" || m.side === side;

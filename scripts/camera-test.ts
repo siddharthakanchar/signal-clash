@@ -27,7 +27,7 @@ answer = reading(NORTH.signals.find((s) => s.command === first.command)!.movemen
 answer = reading(first.movement); await record(); await text("Correct."); console.log("right movement accepted for", LABEL[first.command]);
 answer = { ...reading(first.movement), usable: false, problem: "Arms are cut off" }; await record(); await text("Arms are cut off"); console.log("unusable clip explained");
 await click("1Crews"); await click("Add or replace a signal");
-answer = reading(NORTH.signals[10]!.movement, { spokenWords: "Girar la carga", spokenLanguage: "Spanish" }); await record(); await text("Gemini saw"); await click("That is right"); await text("Girar la carga"); await text("Blocked: 5 clashing"); console.log("signal replaced, earlier approvals cancelled");
+answer = reading(NORTH.signals[10]!.movement, { spokenWords: "Girar la carga", spokenLanguage: "Spanish" }); await record(); await text("Gemini saw"); await p.waitForFunction(() => [...document.querySelectorAll("button")].some((x) => x.textContent === "That is right" && !x.disabled)); await click("That is right"); await text("Girar la carga"); await text("Blocked: 5 clashing"); console.log("signal replaced, earlier approvals cancelled");
 
 console.log("job:", await p.$eval(".job", (e) => e.textContent), "| clip sizes:", sent, [...types], "| errors:", errors);
 await b.close();
