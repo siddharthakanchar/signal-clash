@@ -52,7 +52,7 @@ The app runs the second look by itself for every pair that looks alike. Until it
 
 This is a small test on old, low-resolution film: one cyclist and a few flaggers, and one kind of clash.
 
-Settings: `GEMINI_ROUTE=bearer` (sends the key as a Bearer token, needs ffmpeg), `GEMINI_MODEL` (default `gemini-helium`), `PORT`, `CALLS_PER_10_MIN` (Gemini calls per visitor, default 150), `CALLS_PER_DAY` (Gemini calls for everyone together, default 400).
+Settings: `GEMINI_ROUTE=bearer` (sends the key as a Bearer token, needs ffmpeg), `GEMINI_MODEL` (default `gemini-helium`), `PORT`, `CALLS_PER_10_MIN` (Gemini calls per visitor, default 150), `CALLS_PER_DAY` (Gemini calls for everyone together, default 180; about $0.03 a call on a paid key).
 
 ## Film credits
 

@@ -21,7 +21,7 @@ function clip(v: unknown): Clip {
 class BadRequest extends Error {}
 
 // Counted in calls to Gemini: reading one clip takes three. Gemini reading all 24 sample clips takes 72.
-const limits = createLimits(Number(process.env.CALLS_PER_10_MIN ?? 150), Number(process.env.CALLS_PER_DAY ?? 400));
+const limits = createLimits(Number(process.env.CALLS_PER_10_MIN ?? 150), Number(process.env.CALLS_PER_DAY ?? 180));
 // Render sits behind Cloudflare, which puts the visitor's address here.
 const visitor = (req: express.Request) => req.get("cf-connecting-ip") ?? req.ip ?? "?";
 
