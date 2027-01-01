@@ -27,13 +27,13 @@ export const hasKey = () => Boolean(process.env.GEMINI_API_KEY);
 
 const MOVEMENT_GUIDE = `Describe only the movement. Never guess what the signal means, and never let a known standard change what you report.
 Use the signaller's own left and right: a person facing the camera has their right arm on the left of the picture.
-- arms: how many arms take part. An arm hanging still at the side does not take part.
+- arms: how many arms take part. An arm hanging still at the side, or only holding a pole, sign or handlebar, does not take part.
 - side: which of the signaller's arms takes part, or both.
 - position: where the hand mostly is. "overhead" above the head; "side" stretched out sideways at about shoulder height; "front" held out toward the viewer at chest or shoulder height; "chest" close to the chest; "waist" close to the waist; "down" pointing at the ground beside the leg; "head" touching or beside the head.
 - elbow: "straight" if the arm is mostly extended, including when it points at the viewer and looks short.
 - palm: which way an open palm faces. "forward" is toward the camera and "back" is toward the signaller. Use "unclear" for a closed hand.
 - hand: "index" is one raised or pointing finger on a closed hand.
-- motion: the repeated motion. "none" if held still. "side-to-side" includes an arm swinging back and forth. "sweep-in" is drawing toward the body, "sweep-out" is pushing away from it. "circle" includes small circles of a finger or hand.`;
+- motion: the deliberate, repeated motion of the arm. "none" if the arm holds its place; ignore small wobbles, a tilting wrist, a held object shaking, and the arm moving into position. "side-to-side" includes an arm swinging back and forth. "sweep-in" is drawing toward the body, "sweep-out" is pushing away from it. "circle" includes small circles of a finger or hand.`;
 
 /** Test route for places where the key can only be sent as a Bearer token. Google reads one frame a second there, so each clip is slowed eight times to match the 8 fps used by the app. Needs ffmpeg. */
 const BEARER = process.env.GEMINI_ROUTE === "bearer";
@@ -100,6 +100,6 @@ export const readMeaning = (words: string) => ask(Meaning,
 <<<${words.slice(0, 200).replaceAll("<<<", "").replaceAll(">>>", "")}>>>`, []);
 
 export const lookTwice = (a: Clip, b: Clip) => ask(Look,
-  `Two clips show two hand signals that have different meanings. Ignore clothing, colours, background and the people. Imagine a worker 30 metres away, in poor light, who has only ever learned the first signal and now sees the second. Could they honestly take it for the first? Answer "confusable" strictly from the movements, and give one short reason.`, [a, b]);
+  `Two clips show two hand signals that have different meanings. Ignore clothing, colours, background, the people, which arm is used, anything held in the hand, and small wobbles of an arm that holds its place. Imagine a worker 30 metres away, in poor light, who has only ever learned the first signal and now sees the second. Could they honestly take it for the first? Answer "confusable" strictly from the movements, and give one short reason.`, [a, b]);
 
 export type { Movement };

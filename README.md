@@ -35,10 +35,28 @@ Drawn sample clips, `gemini-helium`, pass mark set beforehand: all 5 planted cla
 | First drawings, one reading per clip | 1 | 5 of 5 | 4 |
 | Clearer drawings, one reading | 2 | 5 and 3 of 5 | 1 and 2 |
 | Clearer drawings, three readings | 3 | 5 of 5 each time | 1, 2 and 1 |
+| Same, with the prompt changed after the first real-people run | 2 | 4 of 5 each time (5 with the second look) | 1 and 1 |
 
-Counts are before the second look. The drawings were changed after the first run showed which ones were unclear, so this is not a test on unseen clips, and no clip of a real person has been scored yet. The runs used Google's OpenAI-compatible address (`GEMINI_ROUTE=bearer`), not the Interactions API that the app uses by default.
+Counts are before the second look unless stated. The drawings were changed after the first run showed which ones were unclear, so this is not a test on unseen clips. The runs used Google's OpenAI-compatible address (`GEMINI_ROUTE=bearer`), not the Interactions API that the app uses by default.
+
+#### Real people
+
+`npx tsx scripts/evaluate-real.ts <folder>` cuts clips from three openly licensed films listed in `real/clips.json` (download the files from the pages named there) and scores them. The films show a cyclist's turn signals and road flaggers' signals. A cyclist's "turning left" and a flagger's "stop" are the same movement: one arm held straight out to the side.
+
+- First run, 8 clips: the clash was missed. Gemini counted a small tilt of the flagger's wrist as a movement. The prompt now says to ignore small wobbles, tilting wrists and arms that only hold something.
+- After that change, 2 runs on 11 clips, 3 of them new: 10 clips were readable. Both readable clashing pairs were found each time, one of them from a new clip, with no false alarms. The eleventh clip (a white sleeve on a washed-out background) was reported as unusable both times, so its two clashing pairs could not be scored.
+
+This is a small test on old, low-resolution film: one cyclist and a few flaggers, and one kind of clash.
 
 Settings: `GEMINI_ROUTE=bearer` (sends the key as a Bearer token, needs ffmpeg), `GEMINI_MODEL` (default `gemini-helium`), `PORT`, `CALLS_PER_10_MIN` (per visitor, default 80).
+
+## Film credits
+
+Used for testing only; the clips are not in this repository.
+
+- [Biking Hand Signals](https://archive.org/details/bikinghandsignals2005Mar15mpg), James N. Reynolds, [CC BY 2.0](http://creativecommons.org/licenses/by/2.0/), cropped and trimmed.
+- [To Warn, Guide, and Protect: An Introduction to Flagging](https://archive.org/details/gov.dot.fhwa.ttp.vh-176), New Mexico State Highway Department, marked CC0 on the page.
+- [El Abanderado o Banderillero](https://archive.org/details/gov.dot.fhwa.ttp.vh-250), Utah Department of Transportation, marked CC0 on the page.
 
 ## Limits
 

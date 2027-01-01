@@ -1,0 +1,244 @@
+{
+ "note": "Movements were written by hand from the footage before Gemini saw the clips. Crops remove captions and most of the signs. Clips marked fresh were added after the prompt was changed in response to the first run, and were not used to make that change.",
+ "sources": {
+  "bike": {
+   "page": "https://archive.org/details/bikinghandsignals2005Mar15mpg",
+   "file": "bikinghandsignals2005Mar15.mpg",
+   "credit": "Biking Hand Signals, James N. Reynolds",
+   "licence": "CC BY 2.0"
+  },
+  "flag-en": {
+   "page": "https://archive.org/details/gov.dot.fhwa.ttp.vh-176",
+   "file": "gov.dot.fhwa.ttp.vh-176_512kb.mp4",
+   "credit": "To Warn, Guide, and Protect: An Introduction to Flagging, New Mexico State Highway Department",
+   "licence": "CC0 as marked on the page"
+  },
+  "flag-es": {
+   "page": "https://archive.org/details/gov.dot.fhwa.ttp.vh-250",
+   "file": "gov.dot.fhwa.ttp.vh-250_512kb.mp4",
+   "credit": "El Abanderado o Banderillero, Utah Department of Transportation",
+   "licence": "CC0 as marked on the page"
+  }
+ },
+ "clips": [
+  {
+   "id": "cyclist-stop",
+   "crew": "cyclist",
+   "meaning": "Stopping",
+   "source": "bike",
+   "start": 52.6,
+   "seconds": 2.8,
+   "crop": "300:322:190:60",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "down",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   }
+  },
+  {
+   "id": "cyclist-left",
+   "crew": "cyclist",
+   "meaning": "Turning left",
+   "source": "bike",
+   "start": 56.6,
+   "seconds": 1.4,
+   "crop": "300:322:190:60",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   }
+  },
+  {
+   "id": "cyclist-right",
+   "crew": "cyclist",
+   "meaning": "Turning right",
+   "source": "bike",
+   "start": 58.8,
+   "seconds": 2.0,
+   "crop": "300:322:190:60",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "side",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   }
+  },
+  {
+   "id": "flagger-stop-light",
+   "crew": "flagger",
+   "meaning": "Stop (flashlight across the lane)",
+   "source": "flag-en",
+   "start": 671.2,
+   "seconds": 3.6,
+   "crop": "440:400:200:60",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   }
+  },
+  {
+   "id": "flagger-stop-palm",
+   "crew": "flagger",
+   "meaning": "Stop (palm to the driver)",
+   "source": "flag-es",
+   "start": 1281,
+   "seconds": 4,
+   "crop": "520:480:120:0",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "front",
+    "elbow": "straight",
+    "palm": "forward",
+    "hand": "open",
+    "motion": "none"
+   }
+  },
+  {
+   "id": "flagger-go",
+   "crew": "flagger",
+   "meaning": "Drive on",
+   "source": "flag-es",
+   "start": 1451.1,
+   "seconds": 4,
+   "crop": "480:340:120:140",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "front",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "open",
+    "motion": "sweep-in"
+   }
+  },
+  {
+   "id": "flagger-go-2",
+   "crew": "flagger",
+   "meaning": "Drive on",
+   "source": "flag-en",
+   "start": 955.2,
+   "seconds": 4,
+   "crop": "640:480:0:0",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "front",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "open",
+    "motion": "sweep-in"
+   }
+  },
+  {
+   "id": "flagger-slow",
+   "crew": "flagger",
+   "meaning": "Slow down",
+   "source": "flag-es",
+   "start": 1404.5,
+   "seconds": 5,
+   "crop": "480:320:120:160",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "front",
+    "elbow": "bent",
+    "palm": "down",
+    "hand": "open",
+    "motion": "up-down"
+   }
+  },
+  {
+   "id": "cyclist-left-back",
+   "crew": "cyclist",
+   "meaning": "Turning left",
+   "source": "bike",
+   "start": 21.5,
+   "seconds": 2.2,
+   "crop": "300:322:160:60",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   },
+   "fresh": true
+  },
+  {
+   "id": "cyclist-right-back",
+   "crew": "cyclist",
+   "meaning": "Turning right",
+   "source": "bike",
+   "start": 25.2,
+   "seconds": 2.6,
+   "crop": "300:322:160:60",
+   "movement": {
+    "arms": "one",
+    "side": "left",
+    "position": "side",
+    "elbow": "bent",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   },
+   "fresh": true
+  },
+  {
+   "id": "flagger-stop-flag",
+   "crew": "flagger",
+   "meaning": "Stop (flag across the lane)",
+   "source": "flag-en",
+   "start": 604.6,
+   "seconds": 3.4,
+   "crop": "440:400:200:60",
+   "movement": {
+    "arms": "one",
+    "side": "right",
+    "position": "side",
+    "elbow": "straight",
+    "palm": "unclear",
+    "hand": "unclear",
+    "motion": "none"
+   },
+   "fresh": true
+  }
+ ],
+ "expectedClashes": [
+  [
+   "cyclist-left",
+   "flagger-stop-light"
+  ],
+  [
+   "cyclist-left",
+   "flagger-stop-flag"
+  ],
+  [
+   "cyclist-left-back",
+   "flagger-stop-light"
+  ],
+  [
+   "cyclist-left-back",
+   "flagger-stop-flag"
+  ]
+ ]
+}
