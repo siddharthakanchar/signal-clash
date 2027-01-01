@@ -1,0 +1,38 @@
+/**
+ * Has Gemini read the sample clips once and keeps the answers in recorded/answers.json, which ships with the app.
+ * Usage: record.ts [crew ids...]. Clips that already have an answer are skipped, so a stopped run can go on.
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { compareCrews, distance } from "../src/core/compare.ts";
+import { DELTA, NORTH } from "../src/core/samples.ts";
+import { EU, OSHA } from "../src/core/standards.ts";
+import type { Crew } from "../src/core/types.ts";
+import { hasKey, lookTwice, MODEL, readSignal, type Clip } from "../src/server/read.ts";
+
+if (!hasKey()) { console.error("Set GEMINI_API_KEY first."); process.exit(1); }
+const FILE = "recorded/answers.json";
+const kept = JSON.parse(readFileSync(FILE, "utf8")) as { at: string; model: string; route?: string; answers: Record<string, any> };
+const save = () => writeFileSync(FILE, JSON.stringify({ ...kept, at: new Date().toISOString().slice(0, 10), model: MODEL, route: process.env.GEMINI_ROUTE === "bearer" ? "OpenAI-compatible" : "Interactions" }, null, 1) + "\n");
+const clip = (id: string): Clip => ({ data: readFileSync(`public/clips/${id}.mp4`).toString("base64"), mimeType: "video/mp4" });
+const key = (path: string, ids: string[]) => `${path}:${ids.map((i) => createHash("sha256").update(clip(i).data).digest("hex").slice(0, 32)).join(":")}`;
+const once = async (k: string, run: () => Promise<object>) => { if (!kept.answers[k]) { kept.answers[k] = await run(); save(); } return kept.answers[k]; };
+const inTurn = async <T>(list: T[], run: (x: T) => Promise<void>) => { const queue = [...list]; await Promise.all(Array.from({ length: 4 }, async () => { for (let x = queue.shift(); x; x = queue.shift()) await run(x).catch((e: Error) => console.error("FAILED", e.message.slice(0, 200))); })); };
+
+const wanted = process.argv.slice(2);
+for (const pair of [[OSHA, EU], [NORTH, DELTA]] as const) {
+  if (wanted.length && !pair.some((c) => wanted.includes(c.id))) continue;
+  const read = pair.map((c): Crew => ({ ...c, signals: c.signals.map((s) => ({ ...s })) })) as [Crew, Crew];
+  await inTurn(read.flatMap((c) => c.signals), async (s) => {
+    const r = await once(key("/api/read", [s.id]), () => readSignal(clip(s.id)));
+    console.log(s.id, r.usable ? `off ${distance(s.movement, r.movement).toFixed(2)}` : "NOT USABLE", JSON.stringify(r.doubt), r.description);
+    s.movement = r.movement; s.doubt = r.doubt;
+  });
+  // Look-alikes as written and as read, so neither view of the sample crews needs a live call.
+  const pairs = new Map([...compareCrews(...pair).alike, ...compareCrews(...read).alike].map((p) => [`${p.a.id}/${p.b.id}`, p]));
+  await inTurn([...pairs.values()], async (p) => {
+    const r = await once(key("/api/look", [p.a.id, p.b.id]), () => lookTwice(clip(p.a.id), clip(p.b.id)));
+    console.log(`${p.a.id} / ${p.b.id}`, r.confusable ? "CONFUSABLE" : "distinct", r.reason);
+  });
+  console.log("Clashes as read:", compareCrews(...read).clashes.map((p) => `${p.a.command}/${p.b.command}`).join(", "));
+}

@@ -11,6 +11,7 @@
     "start": "node server.js",
     "test": "vitest run",
     "clips": "tsx scripts/make-clips.ts",
+    "record": "tsx scripts/record.ts",
     "evaluate": "tsx scripts/evaluate.ts"
   },
   "dependencies": {

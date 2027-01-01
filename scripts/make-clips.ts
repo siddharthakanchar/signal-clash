@@ -2,12 +2,15 @@ import { createCanvas } from "@napi-rs/canvas";
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { DELTA, NORTH } from "../src/core/samples.ts";
+import { EU, OSHA } from "../src/core/standards.ts";
 import { drawWorker, LOOK_DELTA, LOOK_NORTH, type Ctx } from "../src/figure/figure.ts";
 
 const W = 480, H = 560, FPS = 15, SECONDS = 3.3;
 mkdirSync("public/clips", { recursive: true });
-const jobs = [NORTH, DELTA].flatMap((crew) => crew.signals.map((s) => ({ s, look: crew === NORTH ? LOOK_NORTH : LOOK_DELTA })));
-const sheet = createCanvas(6 * 160, 4 * 187), sc = sheet.getContext("2d");
+// Name crews as arguments to draw only those, so clips that Gemini has already read stay byte for byte the same.
+const wanted = process.argv.slice(3);
+const jobs = [NORTH, DELTA, OSHA, EU].filter((c) => !wanted.length || wanted.includes(c.id)).flatMap((crew) => crew.signals.map((s) => ({ s, look: crew === NORTH || crew === OSHA ? LOOK_NORTH : LOOK_DELTA })));
+const sheet = createCanvas(6 * 160, Math.ceil(jobs.length / 6) * 187), sc = sheet.getContext("2d");
 
 async function make({ s, look }: (typeof jobs)[number], i: number) {
   const canvas = createCanvas(W, H), c = canvas.getContext("2d");

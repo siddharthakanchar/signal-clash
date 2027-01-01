@@ -21,8 +21,12 @@ export type Movement = {
 export const COMMANDS = [
   "stop", "emergency-stop", "raise", "lower", "move-left", "move-right",
   "come-closer", "move-away", "slow-down", "attention", "rotate", "secure-load", "finished",
+  "boom-up", "boom-down", "travel",
 ] as const;
 export type Command = (typeof COMMANDS)[number];
+
+/** Other values a detail may have: what a minority of readings said, or what Gemini gave a real chance. */
+export type Doubt = Partial<Record<keyof Movement, string[]>>;
 
 export type Signal = {
   id: string;
@@ -31,12 +35,17 @@ export type Signal = {
   words: string;
   movement: Movement;
   clip?: string;
+  doubt?: Doubt;
+  /** The official wording, when the signal comes from a published standard or the crew's own chart. */
+  quote?: string;
 };
-export type Crew = { id: string; name: string; language: string; signals: Signal[] };
+export type Source = { title: string; url: string };
+export type Crew = { id: string; name: string; language: string; signals: Signal[]; source?: Source };
 
 export const LABEL: Record<Command, string> = {
   stop: "Stop", "emergency-stop": "Emergency stop", raise: "Raise", lower: "Lower",
   "move-left": "Move left", "move-right": "Move right", "come-closer": "Come closer",
   "move-away": "Move away", "slow-down": "Slow down", attention: "Attention",
   rotate: "Rotate", "secure-load": "Secure the load", finished: "Finished",
+  "boom-up": "Raise the boom", "boom-down": "Lower the boom", travel: "Travel",
 };

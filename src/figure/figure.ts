@@ -38,7 +38,8 @@ function offset(m: Movement, t: number): P {
     case "up-down": return { x: 0, y: 26 * s * big };
     case "circle": return { x: 17 * c, y: 15 * s };
     case "sweep-in": return { x: 12 - 16 * beckon(t), y: 8 - 24 * beckon(t) };
-    case "sweep-out": return { x: 66 * beckon(t), y: -14 * beckon(t) };
+    // A small, slow move to the side: the arm is already out, so only its last stretch is seen.
+    case "sweep-out": if (m.position === "side") return { x: -24 * (1 - beckon(t)), y: 0 }; return { x: 66 * beckon(t), y: -14 * beckon(t) };
     case "tap": return { x: 14 * (1 - Math.abs(s)), y: 0 };
     default: return { x: 0, y: 0 };
   }
@@ -66,7 +67,9 @@ function glove(c: Ctx, m: Movement, look: Look, angle: number, t: number) {
     if (up) { c.beginPath(); c.moveTo(0, 0); c.lineTo(0, up * 20); c.stroke(); }
     if (m.hand === "index") {
       const dir = m.position === "down" ? 1 : -1;
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, dir * 21); c.stroke();
+      // With the arm out to the side, the finger points along it.
+      const out = m.position === "side" && m.motion === "none";
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(out ? 21 * Math.cos(angle) : 0, out ? 21 * Math.sin(angle) : dir * 21); c.stroke();
     }
     return;
   }
@@ -103,7 +106,7 @@ function arm(c: Ctx, m: Movement | null, look: Look, screenSide: 1 | -1, t: numb
   const target = m ? (() => { const r = rest(m), o = offset(m, t); return { x: r.x + o.x, y: r.y + o.y }; })() : { x: 12, y: 86 };
   const high = target.y < -20;
   // A straight arm swings from the shoulder; one held toward the viewer looks shorter.
-  const swingsForward = m?.position === "side" && m.motion === "side-to-side";
+  const swingsForward = m?.position === "side" && (m.motion === "side-to-side" || m.motion === "sweep-out");
   const toViewer = (m?.position === "front" && m.elbow === "straight") || swingsForward;
   const straight = m?.elbow === "straight";
   const reach = Math.hypot(target.x, target.y) || 1, full = UPPER + FORE - 1;
