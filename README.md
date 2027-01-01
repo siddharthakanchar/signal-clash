@@ -28,13 +28,12 @@ Every call is made by the server while the app runs, in `src/server/read.ts`, th
 | Step | What Gemini gets | What it returns |
 | --- | --- | --- |
 | Read a signal, three times | A video clip, sampled at 8 frames a second | Arms, side, position, elbow, palm, hand shape and motion, plus any words spoken |
-| Say how sure it is (`gemini-decision-2`) | The same clip | The chance of every value of every detail except motion, which needs more frames than this model is given |
 | Read a signal chart | A PDF or a photo of a crew's own chart | Every signal on it: name, meaning, quoted wording and movement |
 | Match the meaning | The crew's own words, in any language | One of the app's commands, or "none of these" |
 | Second look | Two clips that look alike, between the crews or inside the agreed set | Whether a worker could mistake one for the other, and why |
 | Check a worker | The worker's camera clip | The same movement details, which code compares with the agreed signal |
 
-Doubt is kept, not averaged away. If one of the three readings disagrees, or a second value has at least a 15% chance, the code also tests the pair with that value. A clash that only one misread detail could hide goes to the second look.
+Doubt is kept, not averaged away. If one of the three readings disagrees on a detail, the code also tests the pair with that value. A clash that only one misread detail could hide goes to the second look.
 
 Answers for the sample clips and charts were recorded once and ship in `recorded/answers.json`, with their date, so opening the samples uses no Gemini calls. "Read it live" asks Gemini again. A visitor's own clip or chart is always read live.
 
@@ -74,7 +73,7 @@ Without a key the app opens with the sample crews' scripted movements, and says 
 - **Invented crews.** All 5 planted clashes found, 1 false alarm.
 - **Weak spot.** Beckoning and pushing movements are read least well: three of the 19 rule clips were more than 0.3 away from the script on a scale of 0 to 1.
 
-These runs used Google's OpenAI-compatible address, which has no probabilities, and drawings made by us. They show that the method works, not how often it would be right on a real site. Earlier runs:
+These runs used Google's OpenAI-compatible address, and drawings made by us. They show that the method works, not how often it would be right on a real site. Earlier runs:
 
 Drawn sample clips, `gemini-helium`, pass mark set beforehand: all 5 planted clashes found and at most 1 false alarm.
 

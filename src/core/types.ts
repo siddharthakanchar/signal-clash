@@ -25,7 +25,7 @@ export const COMMANDS = [
 ] as const;
 export type Command = (typeof COMMANDS)[number];
 
-/** Other values a detail may have: what a minority of readings said, or what Gemini gave a real chance. */
+/** Other values a detail may have: what a minority of readings said. */
 export type Doubt = Partial<Record<keyof Movement, string[]>>;
 
 export type Signal = {

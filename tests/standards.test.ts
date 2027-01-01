@@ -43,9 +43,8 @@ describe("agreed set", () => {
 describe("doubt", () => {
   const stop = NORTH.signals.find((s) => s.command === "stop")!;
   const read = (motion: "circle" | "side-to-side" | "none") => ({ usable: true, movement: { ...stop.movement, motion } });
-  it("keeps what the vote overruled, and what Gemini gave a real chance", () => {
+  it("keeps what the vote overruled", () => {
     expect(combine([read("none"), read("none"), read("circle")])).toMatchObject({ doubt: { motion: ["circle"] }, votes: { agreed: 2, of: 3 } });
-    expect(combine([read("none")], { motion: { none: 0.7, "side-to-side": 0.25, tap: 0.05 } }).doubt).toEqual({ motion: ["side-to-side"] });
   });
   it("sends a clash hidden by one misread detail to the second look", () => {
     const wrong = { ...stop.movement, motion: "circle" as const, arms: "both" as const, position: "waist" as const };

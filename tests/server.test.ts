@@ -3,7 +3,7 @@ import { beforeAll, expect, it, vi } from "vitest";
 
 // Gemini is replaced here, so these tests never call it.
 const readSignal = vi.fn(async (_c: unknown) => ({ usable: true }));
-vi.mock("../src/server/read.ts", () => ({ MODEL: "test", DECISION_MODEL: "test", decisionFault: null, hasKey: () => true, readSignal, readMeaning: vi.fn(), lookTwice: vi.fn(), readChart: vi.fn(async () => ({ title: "", signals: [] })) }));
+vi.mock("../src/server/read.ts", () => ({ MODEL: "test", hasKey: () => true, readSignal, readMeaning: vi.fn(), lookTwice: vi.fn(), readChart: vi.fn(async () => ({ title: "", signals: [] })) }));
 vi.mock("../recorded/answers.json", () => ({ default: { at: "2027-01-01", model: "test", answers: {} as Record<string, object> } }));
 
 const PORT = 18787, at = `http://localhost:${PORT}`;

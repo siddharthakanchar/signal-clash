@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import recordings from "../../recorded/answers.json" with { type: "json" };
 import { keepAwake } from "./awake.ts";
 import { createLimits } from "./limits.ts";
-import { DECISION_MODEL, decisionFault, hasKey, lookTwice, MODEL, readChart, readMeaning, readSignal, type Clip } from "./read.ts";
+import { hasKey, lookTwice, MODEL, readChart, readMeaning, readSignal, type Clip } from "./read.ts";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -73,7 +73,7 @@ const route = (path: string, calls: number, prepare: (body: Record<string, unkno
   });
 
 const upSince = new Date().toISOString();
-app.get("/api/status", (_q, res) => void res.json({ gemini: hasKey(), model: MODEL, decisionModel: DECISION_MODEL, decisionFault, recorded: Object.keys(recorded.answers).length ? recorded.at : null, upSince }));
+app.get("/api/status", (_q, res) => void res.json({ gemini: hasKey(), model: MODEL, recorded: Object.keys(recorded.answers).length ? recorded.at : null, upSince }));
 route("/api/read", 3, (b) => { const c = clip(b.clip); return { files: [c], run: () => readSignal(c) }; });
 route("/api/meaning", 1, (b) => {
   const words = b.words;

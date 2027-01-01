@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import * as z from "zod";
-import { combine, type Odds } from "../core/vote.ts";
+import { combine } from "../core/vote.ts";
 import type { Doubt } from "../core/types.ts";
 import { ARMS, COMMANDS, ELBOWS, HANDS, MOTIONS, PALMS, POSITIONS, SIDES, type Movement } from "../core/types.ts";
 
@@ -38,7 +38,6 @@ export type Clip = { data: string; mimeType: string };
 
 let client: GoogleGenAI | undefined;
 const gemini = () => (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }));
-export const DECISION_MODEL = process.env.GEMINI_DECISION_MODEL ?? "gemini-decision-2";
 const TIMEOUT = 60_000;
 /** Nothing is kept on Google's side for later retrieval, and a long clip is only read up to its eighth second. */
 const video = (c: Clip) => ({ type: "video" as const, data: c.data, mime_type: c.mimeType, processing: { type: "static" as const, fps: 8, end_offset: "8s" } });
@@ -108,46 +107,18 @@ ${MOVEMENT_GUIDE}
 - spokenWords: exactly what is said, in the original language, or an empty string if nothing is said. Do not fill this from the movement.
 - spokenLanguage: the language name in English, or an empty string.`, [clip]);
 
-const MEANS: Record<string, string> = { arms: "How many arms take part in the signal?", side: "Which of the signaller's own arms takes part?", position: "Where is the signalling hand mostly held?", elbow: "Is the signalling arm straight or bent?", palm: "Which way does the palm of the signalling hand face?", hand: "What shape is the signalling hand?", motion: "What deliberate motion does the signalling arm make?" };
-const VALUES: Record<string, readonly string[]> = { arms: ARMS, side: SIDES, position: POSITIONS, elbow: ELBOWS, palm: PALMS, hand: HANDS, motion: MOTIONS };
-
-/** Why the last probability call failed, or null. Shown on the status page, since nothing else tells that they are missing. */
-export let decisionFault: string | null = null;
-/** Asks a question that only has set answers, and gets a probability for each. A failure here only costs the extra caution, so it never stops a reading. */
-async function decide(questions: Record<string, object>, clips: Clip[]): Promise<Record<string, { probabilities?: Record<string, number>; noul?: number }> | null> {
-  if (BEARER) return null;
-  try {
-    const r = await gemini().decisions.create({ model: DECISION_MODEL, // This address documents no way to choose the frame rate, so it is never asked about motion.
-      input: clips.map((c) => ({ type: "video" as const, data: c.data, mime_type: c.mimeType })), questions: questions as never }, { timeout_ms: TIMEOUT });
-    decisionFault = null;
-    return (r.answers ?? null) as never;
-  } catch (e) {
-    console.error("decision:", e instanceof Error ? e.message.slice(0, 300) : e);
-    const { statusCode, status } = e as { statusCode?: number; status?: number };
-    decisionFault = `${statusCode ?? status ?? "no answer"}: ${/"message":\s*"([^"]{0,160})/.exec(e instanceof Error ? e.message : "")?.[1] ?? "see the server log"}`;
-    return null;
-  }
-}
-async function oddsOf(clip: Clip): Promise<Odds | null> {
-  const answers = await decide(Object.fromEntries(Object.entries(VALUES).filter(([k]) => k !== "motion").map(([k, values]) => [k, {
-    type: "choice", instructions: `${MOVEMENT_GUIDE}\n\n${MEANS[k]}`, criteria: Object.fromEntries(values.map((v) => [v, ""])),
-  }])), [clip]);
-  return answers && Object.fromEntries(Object.entries(answers).flatMap(([k, a]) => (a.probabilities ? [[k, a.probabilities]] : [])));
-}
-
 /**
  * One reading can slip on a detail, so each clip is read three times and every detail goes to the majority.
- * Beside that, Gemini gives the chance of each value of each detail. What was overruled or nearly chosen is passed on as doubt.
+ * What was overruled is passed on as doubt.
  */
-export async function readSignal(clip: Clip): Promise<Reading & { doubt: Doubt; votes: { agreed: number; of: number }; odds: Odds | null }> {
-  const asked = oddsOf(clip);
+export async function readSignal(clip: Clip): Promise<Reading & { doubt: Doubt; votes: { agreed: number; of: number } }> {
   const settled = await Promise.allSettled([readOnce(clip), readOnce(clip), readOnce(clip)]);
   const reads = settled.flatMap((s) => (s.status === "fulfilled" ? [s.value] : []));
   if (!reads.length) throw (settled[0] as PromiseRejectedResult).reason;
-  const odds = await asked;
-  return { ...combine(reads, odds ?? {}), odds };
+  return combine(reads);
 }
 
+const VALUES: Record<string, readonly string[]> = { arms: ARMS, side: SIDES, position: POSITIONS, elbow: ELBOWS, palm: PALMS, hand: HANDS, motion: MOTIONS };
 /** Reads a crew's own signal chart: a PDF, a photo of a poster, or both words and pictures. */
 export async function readChart(page: Clip): Promise<{ title: string; signals: ChartSignal[]; unreadable: string[] }> {
   const chart = await ask(Chart,

@@ -21,8 +21,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:9ff12bf695a34c1ba9e8450b1399e544": {
    "usable": true,
@@ -43,8 +42,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:4effd6771921aa74dc16e41d8e7ac4ea": {
    "usable": true,
@@ -65,8 +63,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:46559ed896cf932388274391a86e6123": {
    "usable": true,
@@ -87,8 +84,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:bdf4a75883e3d2b9ca8303de5165a10f": {
    "usable": true,
@@ -117,8 +113,7 @@
    "votes": {
     "agreed": 1,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:1bd92b0c3d06b4f0198d057762644f61": {
    "usable": true,
@@ -143,8 +138,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:9e55574ab258052d49d15670d4e2648e": {
    "usable": true,
@@ -165,8 +159,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:0042b3794f19ff2a532def26d094ccd6": {
    "usable": true,
@@ -187,8 +180,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:289c94884729055a0c33fe4004631527": {
    "usable": true,
@@ -209,8 +201,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:44f658c6274b1a51d557d08a1572f6e7": {
    "usable": true,
@@ -231,8 +222,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:1a366fa61831dd9e4ebc0304439be5a0": {
    "usable": true,
@@ -253,8 +243,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:ef25bc1097179bbee4c7b9fcfa0ebb61": {
    "usable": true,
@@ -279,8 +268,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:ed0ab4870a2211793b01d98277eb7876": {
    "usable": true,
@@ -308,8 +296,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:06b05ed159d2e26f4be0c1a292128022": {
    "usable": true,
@@ -334,8 +321,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:ce0fe69489e7c54e5b7a5bb08f0dc749": {
    "usable": true,
@@ -356,8 +342,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:84465b80f543c6504f51199bfc81cc25": {
    "usable": true,
@@ -385,8 +370,7 @@
    "votes": {
     "agreed": 1,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:3072fb607a2e939eefdfa83f4cb207c9": {
    "usable": true,
@@ -407,8 +391,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:b8c55eee762da4fb59b5bae822f450b2": {
    "usable": true,
@@ -429,8 +412,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:1b7e8427a62bf80c13b61f98489c7725": {
    "usable": true,
@@ -458,8 +440,7 @@
    "votes": {
     "agreed": 1,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/look:84465b80f543c6504f51199bfc81cc25:bdf4a75883e3d2b9ca8303de5165a10f": {
    "confusable": false,
@@ -512,8 +493,7 @@
    "votes": {
     "agreed": 1,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:db1c0b8d421ec49ed418e234cb16d072": {
    "usable": true,
@@ -538,8 +518,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:c236331b3e38a2ff090c90a703f4ad3b": {
    "usable": true,
@@ -564,8 +543,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:1899e9e803e29258ef692f847e00ec50": {
    "usable": true,
@@ -590,8 +568,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:63305f8c59a7874ce831647d5c755ff7": {
    "usable": true,
@@ -616,8 +593,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:c5fc9532e0ade431bc6693a228664b2a": {
    "usable": true,
@@ -638,8 +614,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:c4f0c73247377c2f1852aeb18754dec3": {
    "usable": true,
@@ -660,8 +635,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:f5c01bf91b196525a7d5815783059de6": {
    "usable": true,
@@ -686,8 +660,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:8dc92b4ba10c068653128c8690eb1c48": {
    "usable": true,
@@ -708,8 +681,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:890663e86bd0a16fac787d0df581de5e": {
    "usable": true,
@@ -730,8 +702,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:9ed51ce244e7f647d69e83cfa584d37f": {
    "usable": true,
@@ -752,8 +723,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:105ba4a3fccd2e632ab5f0140a8b1561": {
    "usable": true,
@@ -774,8 +744,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:25e997bdb76bea5eded20400c4afb57c": {
    "usable": true,
@@ -796,8 +765,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:ccf02ff2c048da09053c4154dc0c9aa9": {
    "usable": true,
@@ -818,8 +786,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:27e9f68e03dc8540e4ebf9dd6883d5ff": {
    "usable": true,
@@ -840,8 +807,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:4be7b1a085022831052c470a5fdde947": {
    "usable": true,
@@ -867,8 +833,7 @@
    "votes": {
     "agreed": 1,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:e72bd7030cbc6e24b816989613c23789": {
    "usable": true,
@@ -899,8 +864,7 @@
    "votes": {
     "agreed": 2,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/read:584117613b66566fd4d2153c1570aaf7": {
    "usable": true,
@@ -921,8 +885,7 @@
    "votes": {
     "agreed": 3,
     "of": 3
-   },
-   "odds": null
+   }
   },
   "/api/look:25e997bdb76bea5eded20400c4afb57c:bdf4a75883e3d2b9ca8303de5165a10f": {
    "confusable": false,
