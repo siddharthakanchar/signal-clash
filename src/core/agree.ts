@@ -4,7 +4,9 @@ import type { Command, Crew, Movement } from "./types.ts";
 export type Choice = { command: Command; movement: Movement; from: string; relearnA: boolean; relearnB: boolean };
 export type Agreement = { choices: Choice[]; cost: number; changesA: number; changesB: number;
   /** True when every stop signal is clearly unlike everything else, not just past the clash line. */
-  clearStops: boolean };
+  clearStops: boolean;
+  /** True when every signal of the preferred crew is in the set. */
+  keepsPreferred: boolean };
 export type Options = {
   /** Keep this crew's signal wherever it has a safe one, for sites where a standard is the legal default. */
   prefer?: "a" | "b";
@@ -31,10 +33,16 @@ const HABIT_COST = { critical: 3, high: 2, moderate: 1 };
  * Exact branch and bound: the result is the true minimum, not a guess. Null if none exists.
  */
 export function agree(a: Crew, b: Crew, confirmed: ReadonlySet<string> = new Set(), options: Options = {}): Agreement | null {
-  return solve(a, b, confirmed, options, true) ?? solve(a, b, confirmed, options, false);
+  // A preferred standard is given up only when no safe set can keep all of it.
+  const tries = options.prefer ? [[true, true], [false, true], [true, false], [false, false]] : [[true, false], [false, false]];
+  for (const [clearStops, keepAll] of tries) {
+    const set = solve(a, b, confirmed, options, clearStops!, keepAll!);
+    if (set) return set;
+  }
+  return null;
 }
 
-function solve(a: Crew, b: Crew, confirmed: ReadonlySet<string>, { prefer, apart = [] }: Options, clearStops: boolean): Agreement | null {
+function solve(a: Crew, b: Crew, confirmed: ReadonlySet<string>, { prefer, apart = [] }: Options, clearStops: boolean, keepAll: boolean): Agreement | null {
   const same = (x: Movement, y: Movement) => distance(x, y) === 0 && x.side === y.side;
   const proven = [...apart, ...a.signals.flatMap((x) => b.signals.filter((y) => confirmed.has(pairId({ a: x, b: y }))).map((y) => [x.movement, y.movement] as const))];
   const confusable = (x: { command: Command; movement: Movement }, y: { command: Command; movement: Movement }) =>
@@ -49,8 +57,9 @@ function solve(a: Crew, b: Crew, confirmed: ReadonlySet<string>, { prefer, apart
     const pool = [
       ...(mine ? [{ movement: mine.movement, from: a.name, extra: 0 }] : []),
       ...(theirs ? [{ movement: theirs.movement, from: b.name, extra: 0 }] : []),
-      ...SPARE.map((movement) => ({ movement, from: "New to both", extra: 0.5 })),
-    ];
+      // A new signal for left is made with the left arm, and for right with the right arm, so one movement can serve both.
+      ...SPARE.map((movement) => ({ movement: command === "move-left" && movement.arms === "one" ? { ...movement, side: "left" as const } : movement, from: "New to both", extra: 0.5 })),
+    ].filter((o) => !keepAll || o.from === kept!.name || !own(kept!, command));
     const list = pool.map(({ movement, from, extra }) => {
       const pick = { command, movement };
       const relearn = (s?: { command: Command; movement: Movement }) =>
@@ -80,7 +89,8 @@ function solve(a: Crew, b: Crew, confirmed: ReadonlySet<string>, { prefer, apart
   const found = best as { choices: Choice[]; cost: number } | null;
   if (!found) return null;
   found.choices.sort((p, q) => commands.indexOf(p.command) - commands.indexOf(q.command));
-  return { ...found, clearStops, changesA: found.choices.filter((c) => c.relearnA).length, changesB: found.choices.filter((c) => c.relearnB).length };
+  const keepsPreferred = !!kept && found.choices.every((c) => c.from === kept.name || !own(kept, c.command));
+  return { ...found, clearStops, keepsPreferred, changesA: found.choices.filter((c) => c.relearnA).length, changesB: found.choices.filter((c) => c.relearnB).length };
 }
 
 /** What a worker must prove: new movements, and movements that used to mean something else to them. */

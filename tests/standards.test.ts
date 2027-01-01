@@ -1,9 +1,12 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { agree, closePairs } from "../src/core/agree.ts";
 import { ALIKE, CLASH, compareCrews, distance, pairId, readBy, signalDistance, worstWay } from "../src/core/compare.ts";
 import { DELTA, NORTH } from "../src/core/samples.ts";
 import { EU, OSHA } from "../src/core/standards.ts";
 import { combine } from "../src/core/vote.ts";
+import recordings from "../recorded/answers.json";
 import type { Crew } from "../src/core/types.ts";
 
 const named = (r: { a: { command: string }; b: { command: string } }[]) => r.map((p) => `${p.a.command}/${p.b.command}`);
@@ -23,6 +26,20 @@ describe("two published standards", () => {
     for (const s of OSHA.signals) expect(set.choices.find((c) => c.command === s.command)!.from).toBe(OSHA.name);
     for (const x of set.choices) for (const y of set.choices) if (x !== y && !(x.from === OSHA.name && y.from === OSHA.name)) expect(signalDistance(x, y)).toBeGreaterThan(CLASH);
   });
+});
+
+describe("the US standard, with every movement as Gemini read it from the clips", () => {
+  const answers = (recordings as { answers: Record<string, any> }).answers;
+  const asRead = (crew: Crew): Crew => ({ ...crew, signals: crew.signals.map((s) => {
+    const r = answers[`/api/read:${createHash("sha256").update(readFileSync(`public${s.clip}`).toString("base64")).digest("hex").slice(0, 32)}`];
+    return { ...s, movement: r.movement, doubt: r.doubt };
+  }) });
+  it("is still kept whole", () => {
+    const set = agree(asRead(OSHA), asRead(EU), new Set(), { prefer: "a" })!;
+    expect(set.keepsPreferred).toBe(true);
+    for (const s of OSHA.signals) expect(set.choices.find((c) => c.command === s.command)!.from).toBe(OSHA.name);
+  });
+  it("does not claim to keep a crew's signals when none was preferred", () => expect(agree(OSHA, EU)!.keepsPreferred).toBe(false));
 });
 
 describe("agreed set", () => {

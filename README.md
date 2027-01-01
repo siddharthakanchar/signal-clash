@@ -69,11 +69,12 @@ Without a key the app opens with the sample crews' scripted movements, and says 
 `npm run record` has Gemini read all 43 sample clips and both sample charts, and scores them.
 
 - **Two published rules.** The movements in `src/core/standards.ts` were written by hand from the official wording of the US crane signals and the UK regulation that carries over the European ones. From the drawn clips, Gemini found both critical clashes: the US "stop" against the European "right" and "left". The third, moderate clash came from the second look.
+- **The same clips read live in the app**, through the Interactions API, for the demo video: both critical clashes again, and 1 false alarm. Gemini read the European "move backwards" as both arms moving side to side, so the rules also flagged it against the US "emergency stop", as critical.
 - **The charts alone.** Given only the wording, as a PDF and a picture, Gemini listed all 19 signals, matched 18 of them to the right command, and gave the same two critical clashes.
 - **Invented crews.** All 5 planted clashes found, 1 false alarm.
 - **Weak spot.** Beckoning and pushing movements are read least well: three of the 19 rule clips were more than 0.3 away from the script on a scale of 0 to 1.
 
-These runs used Google's OpenAI-compatible address, and drawings made by us. They show that the method works, not how often it would be right on a real site. Earlier runs:
+Except for the live run, these used Google's OpenAI-compatible address. All of them used drawings made by us. They show that the method works, not how often it would be right on a real site. Earlier runs:
 
 Drawn sample clips, `gemini-helium`, pass mark set beforehand: all 5 planted clashes found and at most 1 false alarm.
 

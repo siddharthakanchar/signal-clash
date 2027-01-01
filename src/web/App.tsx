@@ -340,7 +340,7 @@ function Agree({ crewA, crewB, clashes, agreement, approved, setApproved, wait, 
   const signed = !wait && approved.a && approved.b;
   return (
     <>
-      <Headline title={signed ? "Both crews approved one set." : `This set would ${clashes ? `remove ${clashes === 1 ? "the clash" : `all ${count(clashes).toLowerCase()} clashes`}` : "keep both crews clear of clashes"}.`}>{prefer && <p>It keeps every US signal, for a job under US rules.{close && ` ${close}, as published.`}</p>}</Headline>
+      <Headline title={signed ? "Both crews approved one set." : `This set would ${clashes ? `remove ${clashes === 1 ? "the clash" : `all ${count(clashes).toLowerCase()} clashes`}` : "keep both crews clear of clashes"}.`}>{agreement.keepsPreferred && <p>It keeps every US signal, for a job under US rules.{close && ` ${close}, as published.`}</p>}</Headline>
       <p className="print-only">{signed && !offline && !looks.unseen ? `Approved by ${crewA.name} and ${crewB.name}. Workers must still pass their checks.` : signed ? "Approved, but close pairs were not compared. Do not use on site." : "Draft. Not approved by both crews. Do not use on site."}</p>
       <section className="impact">
         <div className="swing"><div><b>{clashes}</b><span>clashes today</span></div><Arrow /><div><b className="good">0</b><span>between crews</span></div></div>

@@ -1270,6 +1270,10 @@
   "/api/look:012592154376939a930391570d4abce3:c236331b3e38a2ff090c90a703f4ad3b": {
    "confusable": false,
    "reason": "In the first clip the hands push forward and back in depth while the elbows stay near shoulder to upper-chest level; in the second clip the elbows sweep in a much larger vertical arc from well down the torso to high above the shoulders near face level, moving the hands up and down rather than toward and away from the viewer."
+  },
+  "/api/look:289c94884729055a0c33fe4004631527:9ff12bf695a34c1ba9e8450b1399e544": {
+   "confusable": false,
+   "reason": "The first signal keeps the arm extended straight out to the side with a flat horizontal hand (palm down) making a small side-to-side motion, while the second sweeps an upright open palm widely back and forth from directly in front of the chest out to the side."
   }
  },
  "route": "OpenAI-compatible"
