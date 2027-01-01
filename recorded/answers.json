@@ -461,7 +461,7 @@
    },
    "odds": null
   },
-  "/api/look:bdf4a75883e3d2b9ca8303de5165a10f:84465b80f543c6504f51199bfc81cc25": {
+  "/api/look:84465b80f543c6504f51199bfc81cc25:bdf4a75883e3d2b9ca8303de5165a10f": {
    "confusable": false,
    "reason": "The first signal keeps both arms straight and horizontal at shoulder level the entire time, shifting them forward and back in a T-shape, while the second sharply bends the elbows to alternate between tucking the hands into the torso and dropping the elbows into a wide W-shape.",
    "chance": null
@@ -471,7 +471,7 @@
    "reason": "In the first clip the hand is raised upright facing forward and sweeps widely between the chest and out to the side, whereas in the second clip the arm stays extended straight out to the side with a flat horizontal palm and only shifts slightly in and out along its length.",
    "chance": null
   },
-  "/api/look:bdf4a75883e3d2b9ca8303de5165a10f:1a366fa61831dd9e4ebc0304439be5a0": {
+  "/api/look:1a366fa61831dd9e4ebc0304439be5a0:bdf4a75883e3d2b9ca8303de5165a10f": {
    "confusable": false,
    "reason": "The first clip repeatedly pulls both arms in and out horizontally to about half their span, whereas the second clip holds both arms completely still straight out to the sides.",
    "chance": null
@@ -481,7 +481,7 @@
    "reason": "The first signal repeatedly sweeps an upright open hand from in front of the chest out to the side, whereas the second keeps the arm straight out horizontally to the side with a flat hand making only a small outward shift.",
    "chance": null
   },
-  "/api/look:289c94884729055a0c33fe4004631527:06b05ed159d2e26f4be0c1a292128022": {
+  "/api/look:06b05ed159d2e26f4be0c1a292128022:289c94884729055a0c33fe4004631527": {
    "confusable": false,
    "reason": "The first signal moves the arm horizontally between in front of the chest and out to the side at shoulder height, while the second holds and waves the arm high overhead.",
    "chance": null
@@ -930,7 +930,7 @@
    },
    "odds": null
   },
-  "/api/look:bdf4a75883e3d2b9ca8303de5165a10f:25e997bdb76bea5eded20400c4afb57c": {
+  "/api/look:25e997bdb76bea5eded20400c4afb57c:bdf4a75883e3d2b9ca8303de5165a10f": {
    "confusable": false,
    "reason": "The first signal holds both arms straight out to the sides sweeping back and forth, while the second extends only one arm out and keeps the other hanging down.",
    "chance": null
@@ -945,22 +945,22 @@
    "reason": "In the first clip the arm is lowered pointing straight down, while in the second clip the arm is raised straight up above the head.",
    "chance": null
   },
-  "/api/look:f5c01bf91b196525a7d5815783059de6:b8c55eee762da4fb59b5bae822f450b2": {
+  "/api/look:b8c55eee762da4fb59b5bae822f450b2:f5c01bf91b196525a7d5815783059de6": {
    "confusable": false,
    "reason": "The first signal holds only one arm straight up with the other down at the side, whereas the second holds both arms straight up.",
    "chance": null
   },
-  "/api/look:f5c01bf91b196525a7d5815783059de6:8dc92b4ba10c068653128c8690eb1c48": {
+  "/api/look:8dc92b4ba10c068653128c8690eb1c48:f5c01bf91b196525a7d5815783059de6": {
    "confusable": false,
    "reason": "The first signal holds the arm straight up beside the head reaching very high, while the second holds the upper arm out to the side with a sharp bend at the elbow and the hand much lower; even at 30 metres in poor light, those two silhouettes are clearly different.",
    "chance": null
   },
-  "/api/look:c4f0c73247377c2f1852aeb18754dec3:584117613b66566fd4d2153c1570aaf7": {
+  "/api/look:584117613b66566fd4d2153c1570aaf7:c4f0c73247377c2f1852aeb18754dec3": {
    "confusable": false,
    "reason": "The first signal circles the hand in front of the chest with a bent arm kept below the head, while the second holds the arm straight up high above the head throughout, giving a completely different silhouette and height.",
    "chance": null
   },
-  "/api/look:c5fc9532e0ade431bc6693a228664b2a:105ba4a3fccd2e632ab5f0140a8b1561": {
+  "/api/look:105ba4a3fccd2e632ab5f0140a8b1561:c5fc9532e0ade431bc6693a228664b2a": {
    "confusable": false,
    "reason": "In the first clip the arm is held in front of the torso and moves between chest and shoulder height, whereas in the second clip the arm is extended clearly out to the side away from the body and moves lower, between hip and chest height.",
    "chance": null
@@ -1285,6 +1285,51 @@
     }
    ],
    "unreadable": []
+  },
+  "/api/look:46559ed896cf932388274391a86e6123:9e55574ab258052d49d15670d4e2648e": {
+   "confusable": true,
+   "reason": "Both signals hold the arm straight out horizontally and motionless, differing only in thumb direction (up vs. down), which is difficult to distinguish at 30 metres in poor light.",
+   "chance": null
+  },
+  "/api/look:4effd6771921aa74dc16e41d8e7ac4ea:9e55574ab258052d49d15670d4e2648e": {
+   "confusable": true,
+   "reason": "Both signals hold the exact same static pose with one arm extended straight out horizontally, differing only in whether the small thumb or finger points sideways or straight down, which is very difficult to tell apart at 30 metres in poor light.",
+   "chance": null
+  },
+  "/api/look:46559ed896cf932388274391a86e6123:4effd6771921aa74dc16e41d8e7ac4ea": {
+   "confusable": true,
+   "reason": "Both signals hold the exact same static pose with one arm extended straight out horizontally, differing only in a small thumb orientation (pointing out vs. pointing up) that is hard to see from 30 metres in poor light.",
+   "chance": null
+  },
+  "/api/look:1bd92b0c3d06b4f0198d057762644f61:2aebdd50a54c4536f4ad6d81fe0727ab": {
+   "confusable": false,
+   "reason": "The first signal raises the arm above the head pointing up, while the second lowers the arm by the side pointing down.",
+   "chance": null
+  },
+  "/api/look:9ff12bf695a34c1ba9e8450b1399e544:bdf4a75883e3d2b9ca8303de5165a10f": {
+   "confusable": false,
+   "reason": "The first signal extends and swings only one arm horizontally while the other hangs down, whereas the second extends and swings both arms horizontally out to the sides.",
+   "chance": null
+  },
+  "/api/look:84465b80f543c6504f51199bfc81cc25:ed0ab4870a2211793b01d98277eb7876": {
+   "confusable": false,
+   "reason": "In the first clip the hands stay tucked close to the chest moving slightly up and down, while in the second clip the forearms repeatedly swing wide open out to the sides away from the body.",
+   "chance": null
+  },
+  "/api/look:1a366fa61831dd9e4ebc0304439be5a0:84465b80f543c6504f51199bfc81cc25": {
+   "confusable": false,
+   "reason": "The first signal holds both arms straight out horizontally and completely still, while the second repeatedly bends and extends both arms to move the hands inward toward the torso and back outward to the sides.",
+   "chance": null
+  },
+  "/api/look:1bd92b0c3d06b4f0198d057762644f61:c4f0c73247377c2f1852aeb18754dec3": {
+   "confusable": false,
+   "reason": "The first signal holds the arm low and straight down beside the hip with a finger pointing down, while the second bends the elbow high at or above shoulder level with the hand circling in front of the chest pointing up, creating clearly distinct arm silhouettes even at 30 metres in poor light.",
+   "chance": null
+  },
+  "/api/look:012592154376939a930391570d4abce3:c236331b3e38a2ff090c90a703f4ad3b": {
+   "confusable": false,
+   "reason": "In the first clip the hands push forward and back in depth while the elbows stay near shoulder to upper-chest level; in the second clip the elbows sweep in a much larger vertical arc from well down the torso to high above the shoulders near face level, moving the hands up and down rather than toward and away from the viewer.",
+   "chance": null
   }
  },
  "route": "OpenAI-compatible"

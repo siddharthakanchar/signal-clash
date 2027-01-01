@@ -4,10 +4,11 @@
  */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { compareCrews, distance } from "../src/core/compare.ts";
+import { agree, closePairs, type Agreement } from "../src/core/agree.ts";
+import { compareCrews, distance, pairId, type Pair } from "../src/core/compare.ts";
 import { DELTA, NORTH } from "../src/core/samples.ts";
 import { EU, OSHA } from "../src/core/standards.ts";
-import type { Crew } from "../src/core/types.ts";
+import type { Crew, Movement } from "../src/core/types.ts";
 import { hasKey, lookTwice, MODEL, readChart, readSignal, type Clip } from "../src/server/read.ts";
 
 if (!hasKey()) { console.error("Set GEMINI_API_KEY first."); process.exit(1); }
@@ -15,7 +16,7 @@ const FILE = "recorded/answers.json";
 const kept = JSON.parse(readFileSync(FILE, "utf8")) as { at: string; model: string; route?: string; answers: Record<string, any> };
 const save = () => writeFileSync(FILE, JSON.stringify({ ...kept, at: new Date().toISOString().slice(0, 10), model: MODEL, route: process.env.GEMINI_ROUTE === "bearer" ? "OpenAI-compatible" : "Interactions" }, null, 1) + "\n");
 const clip = (id: string): Clip => ({ data: readFileSync(`public/clips/${id}.mp4`).toString("base64"), mimeType: "video/mp4" });
-const key = (path: string, ids: string[]) => `${path}:${ids.map((i) => createHash("sha256").update(clip(i).data).digest("hex").slice(0, 32)).join(":")}`;
+const key = (path: string, ids: string[]) => `${path}:${ids.map((i) => createHash("sha256").update(clip(i).data).digest("hex").slice(0, 32)).sort().join(":")}`;
 const once = async (k: string, run: () => Promise<object>) => { if (!kept.answers[k]) { kept.answers[k] = await run(); save(); } return kept.answers[k]; };
 const inTurn = async <T>(list: T[], run: (x: T) => Promise<void>) => { const queue = [...list]; await Promise.all(Array.from({ length: 4 }, async () => { for (let x = queue.shift(); x; x = queue.shift()) await run(x).catch((e: Error) => console.error("FAILED", e.message.slice(0, 200))); })); };
 
@@ -34,6 +35,25 @@ for (const pair of [[OSHA, EU], [NORTH, DELTA]] as const) {
     const r = await once(key("/api/look", [p.a.id, p.b.id]), () => lookTwice(clip(p.a.id), clip(p.b.id)));
     console.log(`${p.a.id} / ${p.b.id}`, r.confusable ? "CONFUSABLE" : "distinct", r.reason);
   });
+  // The agreed set gets its own second look, and is solved again when Gemini could confuse two of its signals, as the page does.
+  for (const [a, b] of [pair, read]) for (const prefer of a.id === "osha" ? ["a", undefined] as const : [undefined]) {
+    const look = (x: Pair) => kept.answers[key("/api/look", [x.a.id, x.b.id])];
+    const confirmed = new Set(compareCrews(a, b).alike.filter((p) => look(p)?.confusable).map(pairId)), apart: [Movement, Movement][] = [];
+    for (let round = 0; round < 6; round++) {
+      const set: Agreement | null = agree(a, b, confirmed, { prefer, apart });
+      if (!set) { console.log("No safe set"); break; }
+      const from = (c: string) => { const choice = set.choices.find((x) => x.command === c)!; return [a, b].find((x) => x.name === choice.from)?.signals.find((x) => x.command === c)?.id; };
+      let more = false;
+      await inTurn(closePairs(set), async (p) => {
+        const x = from(p.a.command), y = from(p.b.command);
+        if (!x || !y) return;
+        const r = await once(key("/api/look", [x, y]), () => lookTwice(clip(x), clip(y)));
+        console.log(`set ${round}: ${x} / ${y}`, r.confusable ? "CONFUSABLE" : "distinct");
+        if (r.confusable && !apart.some(([m, n]) => m === p.a.movement && n === p.b.movement)) { apart.push([p.a.movement, p.b.movement]); more = true; }
+      });
+      if (!more) break;
+    }
+  }
   console.log("Clashes as read:", compareCrews(...read).clashes.map((p) => `${p.a.command}/${p.b.command}`).join(", "));
 }
 

@@ -47,7 +47,8 @@ const route = (path: string, calls: number, prepare: (body: Record<string, unkno
   app.post(path, async (req, res) => {
     try {
       const body = (req.body ?? {}) as Record<string, unknown>, job = prepare(body);
-      const key = `${path}:${[...job.files.map((f) => hash(f.data)), ...(job.text ? [hash(job.text)] : [])].join(":")}`;
+      // Sorted, so a pair of clips has one answer whichever comes first.
+      const key = `${path}:${[...job.files.map((f) => hash(f.data)).sort(), ...(job.text ? [hash(job.text)] : [])].join(":")}`;
       const kept = recorded.answers[key];
       if (kept && body.live !== true) return void res.json({ ...kept, recorded: recorded.at });
       if (cache.has(key)) return void res.json(cache.get(key));
